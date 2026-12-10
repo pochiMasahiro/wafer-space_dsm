@@ -1,0 +1,394 @@
+** sch_path: /home/ishi-kai/wafer-space_dsm/untitled-10.sch
+.subckt untitled-10
+
+V1 VDD 0 3.3
+V4 vbp1 0 2.25
+V6 vbn1 0 1.9
+V7 vbp2 0 1.915
+V8 vbp3 0 1.38
+V10 vcm 0 1.65
+V5 vbn2 0 1.1218
+V12 VP 0 {1.65 + VIND/2}
+V13 VN 0 {1.65 - VIND/2}
+x1 vbn2 Vop Von PH1P_CMFB net4 PH1N_CMFB PH2P_CMFB PH2N_CMFB net1 vcm vbp2 vbp1 vbn1 vbp3 0 VDD ota_with_sc-cmfb_tg_sw_mim_cap
+C1 net1 Vop cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+C2 net1 Vop cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+C3 net4 Von cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+C4 net4 Von cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+C5 net6 net5 cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+C6 net3 net2 cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+C7 net8 net7 cap_mim_2f0_m4m5_noshield c_width=15.81e-6 c_length=15.81e-6
+x10 PH2P 0 net9 net7 VDD PH2N tg_2nd
+x11 PH1P 0 net8 Von VDD PH1N tg_2nd
+x12 PH1P 0 vcm net7 VDD PH1N tg_2nd
+x13 PH2P 0 vcm net8 VDD PH2N tg_2nd
+x14 PH2P 0 net12 net10 VDD PH2N tg_2nd
+x15 PH1P 0 net11 Vop VDD PH1N tg_2nd
+x16 PH1P 0 vcm net10 VDD PH1N tg_2nd
+x17 PH2P 0 vcm net11 VDD PH2N tg_2nd
+C8 net11 net10 cap_mim_2f0_m4m5_noshield c_width=15.81e-6 c_length=15.81e-6
+C9 net12 Von2 cap_mim_2f0_m4m5_noshield c_width=15.81e-6 c_length=15.81e-6
+C10 net12 Von2 cap_mim_2f0_m4m5_noshield c_width=15.81e-6 c_length=15.81e-6
+C11 net9 Vop2 cap_mim_2f0_m4m5_noshield c_width=15.81e-6 c_length=15.81e-6
+C12 net9 Vop2 cap_mim_2f0_m4m5_noshield c_width=15.81e-6 c_length=15.81e-6
+x18 vbn2 Vop2 Von2 PH1P_CMFB net12 PH1N_CMFB PH2P_CMFB PH2N_CMFB net9 vcm vbp2 vbp1 vbn1 vbp3 0 VDD ota_with_sc-cmfb_tg_sw_mim_cap
+x27 DFB 0 VDACP VREFP VDD DNfb tg
+x28 DNfb 0 VDACN VREFP VDD DFB tg
+x29 DNfb 0 VDACP VREFN VDD DFB tg
+x30 DFB 0 VDACN VREFN VDD DNfb tg
+V9 VREFP 0 2.15
+V11 VREFN 0 1.15
+X19 net13 DNfb VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+x21 VINN VINP CMP lon lop VDD 0 strongarm_latch
+X22 lop DCLK net13 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dffq_1
+X25 lon DCLK dod VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dffq_1
+x26 VDD Von VINP 0 Vop2 RST SMP ADD Vop VINN Von2 ciff_adder
+x20 RESETP 0 Von net4 VDD RESETN tg_2nd
+x32 RESETP 0 Vop net1 VDD RESETN tg_2nd
+x33 RESETP 0 Vop2 net9 VDD RESETN tg_2nd
+x34 RESETP 0 Von2 net12 VDD RESETN tg_2nd
+V2 CLK 0 DC 0 AC 0.5 0 PULSE(0 3.3 1n 0.2n 0.2n {TS/2-200p} {TS})
+x23 CLK SMP VDD ADD 0 RST CMP DCLK PH2N PH2P PH1N PH1P RESET PH2N_CMFB PH2P_CMFB PH1N_CMFB PH1P_CMFB RESETN RESETP EN clk_gen
+V3 RESET 0 PWL(0 3.3 2u 3.3 2.002u 0)
+X24 net13 DFB VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+x2 PH2P 0 net4 net2 VDD PH2N tg_2nd
+x3 PH1P 0 net3 VP VDD PH1N tg_2nd
+x4 PH1P 0 vcm net2 VDD PH1N tg_2nd
+x5 PH2P 0 VDACP net3 VDD PH2N tg_2nd
+x6 PH2P 0 net1 net5 VDD PH2N tg_2nd
+x7 PH1P 0 net6 VN VDD PH1N tg_2nd
+x8 PH1P 0 vcm net5 VDD PH1N tg_2nd
+x9 PH2P 0 VDACN net6 VDD PH2N tg_2nd
+**** begin user architecture code
+
+.include /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.include /home/ishi-kai/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
+
+
+
+.param VIND=-500m
+
+
+
+
+.option savecurrent
+.options method=gear maxord=2
+.options noinit
+#.save v(vop) v(von) v(von2) v(vop2) v(dfb)
+.control
+save all
+tran 50p 10u 0 50p
+let vod1 = v(vop) - v(von)
+let vcm1 = (v(vop)+v(von))/2
+
+let vod2 = v(vop2) - v(von2)
+let vcm2 = (v(vop2)+v(von2))/2
+
+let sumd = v(vinp) - v(vinn)
+let dacd = v(vdacp) - v(vdacn)
+
+#plot V(RSTP) V(PH1P) V(PH2P)
+
+plot vod1 vod2
+plot sumd
+plot v(dfb)
+plot dacd
+plot vcm1 vcm2
+
+meas tran dfb_avg AVG v(dfb) FROM=5u TO=100u
+let density = dfb_avg / 3.3
+let density_percent = density * 100
+
+let vin_est = 2*density-1
+print density_percent
+print vin_est
+.endc
+
+
+
+
+.param FS = 12.288e6
+.param TS = {1/FS}
+
+
+**** end user architecture code
+.ends
+
+* expanding   symbol:  ota_with_sc-cmfb_tg_sw_mim_cap.sym # of pins=16
+** sym_path: /home/ishi-kai/wafer-space_dsm/ota_with_sc-cmfb_tg_sw_mim_cap.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/ota_with_sc-cmfb_tg_sw_mim_cap.sch
+.subckt ota_with_sc-cmfb_tg_sw_mim_cap vbn2 vop von PH1P VP PH1N PH2P PH2N VN vcm vbp2 vbp1 vbn1 vbp3 VSS VDD
+*.PININFO VDD:B VSS:B VP:I VN:I vbp1:I vbn2:I vbp2:I vbp3:I vbn1:I von:O vop:O PH1P:I PH2P:I vcm:I PH1N:I PH2N:I
+x1 VDD vbp2 vbp1 vbp3 vop von VP VN vbn1 vbn2_in VSS folded_cascode_ota_sym
+x10 vbn2_in vbn2 vop von PH1P PH1N PH2P PH2N vcm VDD VSS tg_sc-cmfb
+.ends
+
+
+* expanding   symbol:  tg_2nd.sym # of pins=6
+** sym_path: /home/ishi-kai/wafer-space_dsm/tg_2nd.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/tg_2nd.sch
+.subckt tg_2nd CP VSS VB VA VDD CN
+*.PININFO VA:I VB:O CP:I CN:I VSS:B VDD:B
+M1 VB CN VA VDD pfet_03v3 L=0.28u W=6u nf=1
+M2 VB CP VA VSS nfet_03v3 L=0.28u W=2u nf=1
+.ends
+
+
+* expanding   symbol:  tg.sym # of pins=6
+** sym_path: /home/ishi-kai/wafer-space_dsm/tg.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/tg.sch
+.subckt tg CP VSS VB VA VDD CN
+*.PININFO CP:I CN:I VSS:B VDD:B VB:B VA:B
+M1 VB CN VA VDD pfet_03v3 L=0.28u W=30u nf=1
+M2 VB CP VA VSS nfet_03v3 L=0.28u W=10u nf=1
+.ends
+
+
+* expanding   symbol:  strongarm_latch.sym # of pins=7
+** sym_path: /home/ishi-kai/wafer-space_dsm/strongarm_latch.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/strongarm_latch.sch
+.subckt strongarm_latch VINN VINP CMP VON VOP VDD VSS
+*.PININFO VINN:I VINP:I CMP:I VON:O VOP:O VDD:B VSS:B
+M1 net1 CMP 0 0 nfet_03v3 L=0.28u W=8u nf=1
+M2 net2 VINP net1 0 nfet_03v3 L=0.5u W=2.0u nf=1
+M3 net3 VINN net1 0 nfet_03v3 L=0.5u W=2.0u nf=1
+M6 VON VOP VDD VDD pfet_03v3 L=0.28u W=4u nf=1
+M7 VOP VON VDD VDD pfet_03v3 L=0.28u W=4u nf=1
+M8 VOP CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1
+M9 net3 CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1
+M10 net2 CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1
+M11 VON CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1
+M4 VON VOP net2 0 nfet_03v3 L=0.5u W=2.0u nf=1
+M5 VOP VON net3 0 nfet_03v3 L=0.5u W=2.0u nf=1
+.ends
+
+
+* expanding   symbol:  ciff_adder.sym # of pins=11
+** sym_path: /home/ishi-kai/wafer-space_dsm/ciff_adder.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/ciff_adder.sch
+.subckt ciff_adder VDD VON1 SUMP VSS VOP2 RST SMP ADD VOP1 SUMN VON2
+*.PININFO VDD:B VSS:B VON1:I VOP2:I VOP1:I VON2:I RST:I ADD:I SMP:I SUMP:O SUMN:O
+x1 VDD VSS SMP VON1 SUMP VOP2 ADD RST tg-sc_adder
+x2 VDD VSS SMP VOP1 SUMN VON2 ADD RST tg-sc_adder
+.ends
+
+
+* expanding   symbol:  clk_gen.sym # of pins=20
+** sym_path: /home/ishi-kai/wafer-space_dsm/clk_gen.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/clk_gen.sch
+.subckt clk_gen CLK SMP VDD ADD VSS RST CMP DCLK PH2N PH2P PH1N PH1P RESET PH2N_CMFB PH2P_CMFB PH1N_CMFB PH1P_CMFB RESETN RESETP
++ EN
+*.PININFO CLK:I VDD:B VSS:B SMP:O ADD:O RST:O CMP:O DCLK:O PH1P:O PH1N:O PH2P:O PH2N:O RESET:I PH1P_CMFB:O PH1N_CMFB:O PH2P_CMFB:O
+*+ PH2N_CMFB:O EN:O RESETP:O RESETN:O
+x25 EN RESETP RESET RESETN VDD VSS clk_gen_rst
+x37 CLK PH1P PH1N EN PH2P VDD PH2N VSS PH1P_CMFB PH1N_CMFB PH2P_CMFB PH2N_CMFB clk_gen_ph
+x36 CLK SMP ADD EN RST VDD CMP VSS DCLK clk_gen_adder
+.ends
+
+
+* expanding   symbol:  folded_cascode_ota_sym.sym # of pins=11
+** sym_path: /home/ishi-kai/wafer-space_dsm/folded_cascode_ota_sym.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/folded_cascode_ota_sym.sch
+.subckt folded_cascode_ota_sym VDD vbp2 vbp1 vbp3 Vop Von VP VN vbn1 vbn2 VSS
+*.PININFO VDD:B VSS:B VP:I VN:I vbp1:I vbn2:I vbp2:I vbp3:I vbn1:I Von:O Vop:O
+M1 net1 vbp1 VDD VDD pfet_03v3 L=0.6u W=100u nf=10
+M2 foldp VP net1 VDD pfet_03v3 L=0.28u W=200u nf=20
+M3 foldn VN net1 VDD pfet_03v3 L=0.28u W=200u nf=20
+M11 net2 vbp2 VDD VDD pfet_03v3 L=5u W=100u nf=5
+M9 Vop vbp3 net2 VDD pfet_03v3 L=0.6u W=120u nf=10
+M10 net3 vbp2 VDD VDD pfet_03v3 L=5u W=100u nf=5
+M8 Von vbp3 net3 VDD pfet_03v3 L=0.6u W=120u nf=10
+M12 foldp vbn2 VSS VSS nfet_03v3 L=0.6u W=10u nf=2
+M13 foldn vbn2 VSS VSS nfet_03v3 L=0.6u W=10u nf=2
+M14 Von vbn1 foldp VSS nfet_03v3 L=0.6u W=10u nf=2
+M15 Vop vbn1 foldn VSS nfet_03v3 L=0.6u W=10u nf=2
+.ends
+
+
+* expanding   symbol:  tg_sc-cmfb.sym # of pins=11
+** sym_path: /home/ishi-kai/wafer-space_dsm/tg_sc-cmfb.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/tg_sc-cmfb.sch
+.subckt tg_sc-cmfb vbn2_fb vbn2 VOP VON PH1P PH1N PH2P PH2N vcm VDD VSS
+*.PININFO VDD:B VSS:B vbn2:I VON:I PH1P:I PH2P:I vcm:I PH1N:I PH2N:I vbn2_fb:O VOP:I
+x2 PH2P VSS net2 VON VDD PH2N tg_cmfb
+x3 PH2P VSS net1 vbn2_fb VDD PH2N tg_cmfb
+x4 PH2P VSS net4 VOP VDD PH2N tg_cmfb
+x5 PH2P VSS net3 vbn2_fb VDD PH2N tg_cmfb
+x6 PH1P VSS vcm net4 VDD PH1N tg_cmfb
+x7 PH1P VSS vbn2 net3 VDD PH1N tg_cmfb
+x8 PH1P VSS vbn2 net1 VDD PH1N tg_cmfb
+x9 PH1P VSS vcm net2 VDD PH1N tg_cmfb
+C1 net4 net3 cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+C2 VOP vbn2_fb cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+C3 VON vbn2_fb cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+C4 net2 net1 cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+.ends
+
+
+* expanding   symbol:  tg-sc_adder.sym # of pins=8
+** sym_path: /home/ishi-kai/wafer-space_dsm/tg-sc_adder.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/tg-sc_adder.sch
+.subckt tg-sc_adder VDD VSS SMP VA SUM VB ADD RST
+*.PININFO VDD:B VSS:B VA:I VB:I SUM:O SMP:I ADD:I RST:I
+x1 SMP VSS vac VA VDD SMPN tg_2nd
+x2 SMP VSS vbc VB VDD SMPN tg_2nd
+x3 ADD VSS SUM vac VDD ADDN tg_2nd
+x4 ADD VSS SUM vbc VDD ADDN tg_2nd
+x5 RST VSS vcm SUM VDD RSTN tg_2nd
+C1 vac vcm cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+C2 vbc vcm cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+X6 SMP SMPN VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+X7 ADD ADDN VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+X8 RST RSTN VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+.ends
+
+
+* expanding   symbol:  clk_gen_rst.sym # of pins=6
+** sym_path: /home/ishi-kai/wafer-space_dsm/clk_gen_rst.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/clk_gen_rst.sch
+.subckt clk_gen_rst EN RESETP RESET RESETN VDD VSS
+*.PININFO VDD:B VSS:B RESET:I EN:O RESETP:O RESETN:O
+X48 RESET RESETP VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+X50 RESET RESETN VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X51 RESET EN VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+.ends
+
+
+* expanding   symbol:  clk_gen_ph.sym # of pins=12
+** sym_path: /home/ishi-kai/wafer-space_dsm/clk_gen_ph.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/clk_gen_ph.sch
+.subckt clk_gen_ph CLK PH1P PH1N EN PH2P VDD PH2N VSS PH1P_CMFB PH1N_CMFB PH2P_CMFB PH2N_CMFB
+*.PININFO CLK:I VDD:B VSS:B PH1P:O PH1N:O PH2P:O PH2N:O EN:I PH1P_CMFB:O PH1N_CMFB:O PH2P_CMFB:O PH2N_CMFB:O
+X39 CLK net4 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X40 net4 net1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X37 CLK net1 PH1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and2_4
+X38 net1 CLK PH2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__nor2_4
+X54 PH1 PH1P_CMFB VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+X41 PH2 PH2P_CMFB VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+X42 net2 PH1P VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+X47 net3 PH2P VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+X53 PH1 PH1N_CMFB VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X43 PH2 PH2N_CMFB VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X44 net2 PH1N VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X49 net3 PH2N VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X3 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X4 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X5 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X6 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X7 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X8 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X9 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X10 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X11 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X12 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X13 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X14 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X15 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X16 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X17 PH1 EN net2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and2_4
+X18 PH2 EN net3 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and2_4
+.ends
+
+
+* expanding   symbol:  clk_gen_adder.sym # of pins=9
+** sym_path: /home/ishi-kai/wafer-space_dsm/clk_gen_adder.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/clk_gen_adder.sch
+.subckt clk_gen_adder CLK SMP ADD EN RST VDD CMP VSS DCLK
+*.PININFO CLK:I VDD:B VSS:B SMP:O ADD:O RST:O CMP:O DCLK:O EN:I
+X3 CLK_BUF net1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X4 net1 net2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X1 net2 net8 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X2 D9 net3 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X5 net3 net4 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X6 net4 net10 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X8 D20 net5 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X10 D22 net6 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X11 net6 net7 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X12 net7 D29 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X13 net8 net9 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X14 net9 D9 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyb_4
+X15 net10 net11 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X16 net11 net12 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X17 net12 D19 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X7 net5 D22 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyb_4
+X9 D19 D20 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyb_4
+X18 D29 net13 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X19 net13 net14 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X20 net14 D35 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X21 D35 net15 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X22 net15 D38 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X26 D19 net16 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X27 D38 net17 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X28 D20 net18 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X29 D38 net19 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X30 net19 net20 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X31 net20 net21 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X32 net21 D47 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X34 D47 net22 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X45 CLK_BUF D9 net16 EN_BUF SMP VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and4_4
+X23 CLK_BUF D22 net17 EN_BUF ADD VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and4_4
+X24 CLK_BUF D35 net22 EN_BUF DCLK VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and4_4
+X33 CLK_BUF D29 net17 EN_BUF CMP VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and4_4
+X35 CLK_BUF net18 EN_BUF RST VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and3_4
+X25 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X36 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X37 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X38 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X39 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X40 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X41 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X42 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X43 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X44 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X46 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X47 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X48 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X49 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X50 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X51 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X52 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X53 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X54 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X55 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X56 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X57 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X58 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X59 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X60 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X61 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X62 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X63 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X64 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X65 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X66 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X67 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X68 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X69 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X70 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X71 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X72 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X73 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X74 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X75 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X76 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X77 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X78 CLK CLK_BUF VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_20
+X79 EN EN_BUF VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_16
+.ends
+
+
+* expanding   symbol:  tg_cmfb.sym # of pins=6
+** sym_path: /home/ishi-kai/wafer-space_dsm/tg_cmfb.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/tg_cmfb.sch
+.subckt tg_cmfb CP VSS VB VA VDD CN
+*.PININFO CP:I CN:I VSS:B VDD:B VB:B VA:B
+M1 VB CN VA VDD pfet_03v3 L=0.28u W=3u nf=1
+M2 VB CP VA VSS nfet_03v3 L=0.28u W=1u nf=1
+.ends
+

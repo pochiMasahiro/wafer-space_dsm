@@ -1,0 +1,80 @@
+** sch_path: /home/ishi-kai/wafer-space_dsm/CLK_GEN_ADDER.sch
+**.subckt CLK_GEN_ADDER
+V1 VDD 0 3.3
+V2 CLK 0 DC 0 AC 0.5 0 PULSE(0 3.3 1n 0.2n 0.2n {TS/2-200p} {TS})
+X3 CLK net1 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X4 net1 net2 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X1 net2 net8 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X2 D9 net3 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X5 net3 net4 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X6 net4 net10 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X8 D20 net5 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X10 D22 net6 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X11 net6 net7 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X12 net7 D29 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X13 net8 net9 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X14 net9 D9 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyb_4
+X15 net10 net11 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X16 net11 net12 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X17 net12 D19 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X7 net5 D22 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyb_4
+X9 D19 D20 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyb_4
+X18 D29 net13 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X19 net13 net14 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X20 net14 D35 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X21 D35 net15 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X22 net15 D38 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X23 CLK D9 net16 SMP VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__and3_4
+X24 CLK D22 net17 ADD VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__and3_4
+X26 D19 net16 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X27 D38 net17 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X25 CLK net18 RST VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__and2_4
+X28 D20 net18 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X29 D38 net19 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X30 net19 net20 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X31 net20 net21 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X32 net21 D47 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X33 CLK D35 net22 DCLK VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__and3_4
+X34 D47 net22 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X35 CLK D29 net23 CMP VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__and3_4
+X36 D38 net23 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+**** begin user architecture code
+
+.include /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.include /home/ishi-kai/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
+
+
+
+.option savecurrent
+#.options method=gear maxord=2
+.options noinit
+.control
+save all
+
+tran 50p 250n 0 50p
+
+plot v(CLK) V(D9)
+plot v(CLK) V(D19)
+plot v(CLK) V(D20)
+plot v(CLK) V(D22)
+plot v(CLK) v(D29)
+plot v(CLK) V(D35)
+plot v(CLK) V(D38)
+plot v(CLK) v(D45)
+plot v(CLK) v(D9) V(D19) v(D20) v(D22) v(D38)
+plot v(add) v(smp) v(rst) v(DCLK) v(CMP)
+
+.endc
+
+
+
+
+.param FS = 12.288e6
+.param TS = {1/FS}
+
+
+**** end user architecture code
+**.ends
+.end

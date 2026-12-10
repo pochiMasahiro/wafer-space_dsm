@@ -1,0 +1,42 @@
+** sch_path: /home/ishi-kai/wafer-space_dsm/CLK_GEN_PH.sch
+.subckt CLK_GEN_PH CLK PH1P PH1N EN PH2P VDD PH2N VSS PH1P_CMFB PH1N_CMFB PH2P_CMFB PH2N_CMFB
+*.PININFO CLK:I VDD:B VSS:B PH1P:O PH1N:O PH2P:O PH2N:O EN:I PH1P_CMFB:O PH1N_CMFB:O PH2P_CMFB:O PH2N_CMFB:O
+X39 CLK net4 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X40 net4 net1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X25 PH2 EN net3 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and2_1
+X46 PH1 EN net2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and2_1
+X37 CLK net1 PH1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and2_4
+X38 net1 CLK PH2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__nor2_4
+X54 PH1 PH1P_CMFB VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+X41 PH2 PH2P_CMFB VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+X42 net2 PH1P VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+X47 net3 PH2P VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+X53 PH1 PH1N_CMFB VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X43 PH2 PH2N_CMFB VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X44 net2 PH1N VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X49 net3 PH2N VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X3 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X4 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X5 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X6 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X7 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X8 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X9 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X10 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X11 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X12 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X13 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X14 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X15 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X16 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+**** begin user architecture code
+
+.include /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.include /home/ishi-kai/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
+
+**** end user architecture code
+.ends

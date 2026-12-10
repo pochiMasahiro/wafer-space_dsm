@@ -1,0 +1,44 @@
+v {xschem version=3.4.0 file_version=1.2}
+G {}
+K {type=primitive
+format="@name @pinlist @model"
+template="name=X1 model=gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_1"}
+V {}
+S {}
+E {}
+B 4 -80 -80 80 80 {fill=false}
+T {sdffrsnq_1} 0 0 0 0 0.4 0.4 {hcenter=true vcenter=true}
+T {@name} 85 -100 0 0 0.25 0.25 {}
+L 4 -100 -50 -80 -50 {}
+B 5 -102.5 -52.5 -97.5 -47.5 {name=D dir=in sim_pinnumber=1}
+T {D} -63 -50 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 -100 -30 -80 -30 {}
+B 5 -102.5 -32.5 -97.5 -27.5 {name=RN dir=in sim_pinnumber=2}
+T {RN} -63 -30 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 -100 -10 -80 -10 {}
+B 5 -102.5 -12.5 -97.5 -7.5 {name=SE dir=in sim_pinnumber=3}
+T {SE} -63 -10 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 -100 10 -80 10 {}
+B 5 -102.5 7.5 -97.5 12.5 {name=SETN dir=in sim_pinnumber=4}
+T {SETN} -63 10 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 -100 30 -80 30 {}
+B 5 -102.5 27.5 -97.5 32.5 {name=SI dir=in sim_pinnumber=5}
+T {SI} -63 30 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 -100 50 -80 50 {}
+B 5 -102.5 47.5 -97.5 52.5 {name=CLK dir=in sim_pinnumber=6}
+T {CLK} -63 50 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 100 0 80 0 {}
+B 5 97.5 -2.5 102.5 2.5 {name=Q dir=out sim_pinnumber=7}
+T {Q} 63 0 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 -40 -100 -40 -80 {}
+B 5 -42.5 -102.5 -37.5 -97.5 {name=VDD dir=inout sim_pinnumber=8}
+T {VDD} -40 -70 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 40 -100 40 -80 {}
+B 5 37.5 -102.5 42.5 -97.5 {name=VNW dir=inout sim_pinnumber=9}
+T {VNW} 40 -70 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 -40 100 -40 80 {}
+B 5 -42.5 97.5 -37.5 102.5 {name=VSS dir=inout sim_pinnumber=11}
+T {VSS} -40 70 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 40 100 40 80 {}
+B 5 37.5 97.5 42.5 102.5 {name=VPW dir=inout sim_pinnumber=10}
+T {VPW} 40 70 0 0 0.25 0.25 {hcenter=true vcenter=true}

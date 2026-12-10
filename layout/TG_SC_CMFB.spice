@@ -1,0 +1,48 @@
+** sch_path: /home/ishi-kai/wafer-space_dsm/TG_SC_CMFB.sch
+**.subckt TG_SC_CMFB vbn2_fb vbn2 vop von PH1P PH1N PH2P PH2N vcm VDD VSS
+*.iopin VDD
+*.iopin VSS
+*.ipin vbn2
+*.ipin VON
+*.ipin PH1P
+*.ipin PH2P
+*.ipin vcm
+*.ipin PH1N
+*.ipin PH2N
+*.opin vbn2_fb
+*.ipin VOP
+x2 PH2P VSS net2 VON VDD PH2N tg_cmfb
+x3 PH2P VSS net1 vbn2_fb VDD PH2N tg_cmfb
+x4 PH2P VSS net4 VOP VDD PH2N tg_cmfb
+x5 PH2P VSS net3 vbn2_fb VDD PH2N tg_cmfb
+x6 PH1P VSS vcm net4 VDD PH1N tg_cmfb
+x7 PH1P VSS vbn2 net3 VDD PH1N tg_cmfb
+x8 PH1P VSS vbn2 net1 VDD PH1N tg_cmfb
+x9 PH1P VSS vcm net2 VDD PH1N tg_cmfb
+X0_C1 net4 net3 cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+X0_C2 VOP vbn2_fb cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+X0_C3 VON vbn2_fb cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+X0_C4 net2 net1 cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+**** begin user architecture code
+
+.include /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  tg_cmfb.sym # of pins=6
+** sym_path: /home/ishi-kai/wafer-space_dsm/tg_cmfb.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/tg_cmfb.sch
+.subckt tg_cmfb CP VSS VB VA VDD CN
+*.ipin CP
+*.ipin CN
+*.iopin VSS
+*.iopin VDD
+*.iopin VB
+*.iopin VA
+M1 VB CN VA VDD pfet_03v3 L=0.28u W=3u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'  ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+M2 VB CP VA VSS nfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'  ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+.end

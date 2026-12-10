@@ -1,0 +1,15 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 22:57
+
+* cell TG_2nd
+* pin CN
+* pin CP
+* pin VA
+* pin VB
+* pin VDD
+* pin VSS
+.SUBCKT TG_2nd CN CP VA VB VDD VSS
+* device instance $1 r0 *1 0,7.75 pfet_03v3
+M$1 VB CN VA VDD pfet_03v3 L=0.28U W=6U AS=3.9P AD=3.9P PS=13.3U PD=13.3U
+* device instance $2 r0 *1 0,0.75 nfet_03v3
+M$2 VB CP VA VSS nfet_03v3 L=0.28U W=2U AS=1.22P AD=1.22P PS=5.22U PD=5.22U
+.ENDS TG_2nd

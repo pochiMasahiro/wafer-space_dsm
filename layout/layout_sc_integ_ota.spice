@@ -1,0 +1,102 @@
+** sch_path: /home/ishi-kai/wafer-space_dsm/layout_sc_integ_ota.sch
+.subckt layout_sc_integ_ota VP VN Vop Von PH1P PH1N PH2P PH2N RESETP RESETN VCM VDACP VDACN VDD VSS vbp1 PH1P_CMFB vbp2 PH1N_CMFB
++ vbp3 PH2P_CMFB PH2N_CMFB vbn1 vbn2
+*.PININFO Von:O Vop:O PH1P:I PH2P:I VCM:I PH1N:I PH2N:I VDD:B VSS:B VDACP:I VDACN:I VP:I VN:I RESETP:I RESETN:I PH1P_CMFB:I
+*+ PH2P_CMFB:I PH1N_CMFB:I PH2N_CMFB:I vbp1:I vbp3:I vbp2:I vbn1:I vbn2:I
+x2 VP VN Vop PH1P Von PH1N net2 PH2P net1 PH2N RESETP RESETN VCM VDACP VDACN VDD VSS sc_integ
+x3 vbn2 Vop Von PH1P_CMFB net2 PH1N_CMFB PH2P_CMFB PH2N_CMFB net1 VCM vbp2 vbp1 vbn1 vbp3 VSS VDD layout_ota_cmfb
+**** begin user architecture code
+
+.include "/home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice"
+.lib "/home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice" typical
+.lib "/home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice" mimcap_typical
+.include "/home/ishi-kai/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice"
+
+**** end user architecture code
+.ends
+
+* expanding   symbol:  sc_integ.sym # of pins=17
+** sym_path: /home/ishi-kai/wafer-space_dsm/sc_integ.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/sc_integ.sch
+.subckt sc_integ VP VN Vop PH1P Von PH1N VPOP PH2P VNOP PH2N RESETP RESETN vcm VDACP VDACN VDD VSS
+*.PININFO VNOP:O VPOP:O PH1P:I PH2P:I vcm:I PH1N:I PH2N:I VDD:B VSS:B VDACP:I VDACN:I VP:I VN:I RESETP:I RESETN:I Vop:I Von:I
+C1 VNOP Vop cap_mim_2f0fF W=35.2u L=35.2u C=2478.08f
+C2 VNOP Vop cap_mim_2f0fF W=35.2u L=35.2u C=2478.08f
+C3 VPOP Von cap_mim_2f0fF W=35.2u L=35.2u C=2478.08f
+C4 VPOP Von cap_mim_2f0fF W=35.2u L=35.2u C=2478.08f
+C5 net4 net3 cap_mim_2f0fF W=35.2u L=35.2u C=2478.08f
+C6 net2 net1 cap_mim_2f0fF W=35.2u L=35.2u C=2478.08f
+x20 RESETP VSS VPOP Von VDD RESETN tg_2nd
+x32 RESETP VSS Vop VNOP VDD RESETN tg_2nd
+x1 PH2P VSS VPOP net1 VDD PH2N tg_2nd
+x2 PH2P VSS net3 VNOP VDD PH2N tg_2nd
+x3 PH1P VSS VN net4 VDD PH1N tg_2nd
+x4 PH1P VSS net2 VP VDD PH1N tg_2nd
+x5 PH2P VSS VDACP net2 VDD PH2N tg_2nd
+x6 PH1P VSS net1 vcm VDD PH1N tg_2nd
+x7 PH2P VSS net4 VDACN VDD PH2N tg_2nd
+x8 PH1P VSS vcm net3 VDD PH1N tg_2nd
+.ends
+
+
+* expanding   symbol:  layout_ota_cmfb.sym # of pins=16
+** sym_path: /home/ishi-kai/wafer-space_dsm/layout_ota_cmfb.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/layout_ota_cmfb.sch
+.subckt layout_ota_cmfb vbn2 vop von PH1P VP PH1N PH2P PH2N VN vcm vbp2 vbp1 vbn1 vbp3 VSS VDD
+*.PININFO VDD:B VSS:B VP:I VN:I vbp1:I vbn2:I vbp2:I vbp3:I vbn1:I von:O vop:O PH1P:I PH2P:I vcm:I PH1N:I PH2N:I
+x1 VDD vbp2 vbp1 vbp3 vop von VP VN vbn1 vbn2_in VSS folded_cascode_ota_sym
+xCMFB_2 PH2P VSS von cmfb_net2 VDD PH2N tg_cmfb
+xCMFB_3 PH2P VSS vbn2_in cmfb_net1 VDD PH2N tg_cmfb
+xCMFB_4 PH2P VSS cmfb_net4 vop VDD PH2N tg_cmfb
+xCMFB_5 PH2P VSS cmfb_net3 vbn2_in VDD PH2N tg_cmfb
+xCMFB_6 PH1P VSS vcm cmfb_net4 VDD PH1N tg_cmfb
+xCMFB_7 PH1P VSS vbn2 cmfb_net3 VDD PH1N tg_cmfb
+xCMFB_8 PH1P VSS cmfb_net1 vbn2 VDD PH1N tg_cmfb
+xCMFB_9 PH1P VSS cmfb_net2 vcm VDD PH1N tg_cmfb
+CCMFB_1 cmfb_net4 cmfb_net3 cap_mim_2f0fF W=6.85u L=6.85u C=93.845f
+CCMFB_2 vop vbn2_in cap_mim_2f0fF W=6.85u L=6.85u C=93.845f
+CCMFB_3 von vbn2_in cap_mim_2f0fF W=6.85u L=6.85u C=93.845f
+CCMFB_4 cmfb_net2 cmfb_net1 cap_mim_2f0fF W=6.85u L=6.85u C=93.845f
+.ends
+
+
+* expanding   symbol:  tg_2nd.sym # of pins=6
+** sym_path: /home/ishi-kai/wafer-space_dsm/tg_2nd.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/tg_2nd.sch
+.subckt tg_2nd CP VSS VB VA VDD CN
+*.PININFO VA:I VB:O CP:I CN:I VSS:B VDD:B
+M1 VB CN VA VDD pfet_03v3 L=0.28u W=6u nf=1
+M2 VB CP VA VSS nfet_03v3 L=0.28u W=2u nf=1
+.ends
+
+
+* expanding   symbol:  folded_cascode_ota_sym.sym # of pins=11
+** sym_path: /home/ishi-kai/wafer-space_dsm/folded_cascode_ota_sym.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/folded_cascode_ota_sym.sch
+.subckt folded_cascode_ota_sym VDD vbp2 vbp1 vbp3 Vop Von VP VN vbn1 vbn2 VSS
+*.PININFO VDD:B VSS:B VP:I VN:I vbp1:I vbn2:I vbp2:I vbp3:I vbn1:I Von:O Vop:O
+M1 net1 vbp1 VDD VDD pfet_03v3 L=0.6u W=100u nf=10
+M2 foldp VP net1 VDD pfet_03v3 L=0.28u W=200u nf=20
+M3 foldn VN net1 VDD pfet_03v3 L=0.28u W=200u nf=20
+M11 net2 vbp2 VDD VDD pfet_03v3 L=5u W=100u nf=5
+M9 Vop vbp3 net2 VDD pfet_03v3 L=0.6u W=120u nf=10
+M10 net3 vbp2 VDD VDD pfet_03v3 L=5u W=100u nf=5
+M8 Von vbp3 net3 VDD pfet_03v3 L=0.6u W=120u nf=10
+M12 foldp vbn2 VSS VSS nfet_03v3 L=0.6u W=10u nf=2
+M13 foldn vbn2 VSS VSS nfet_03v3 L=0.6u W=10u nf=2
+M14 Von vbn1 foldp VSS nfet_03v3 L=0.6u W=10u nf=2
+M15 Vop vbn1 foldn VSS nfet_03v3 L=0.6u W=10u nf=2
+.ends
+
+
+
+
+* expanding   symbol:  tg_cmfb.sym # of pins=6
+** sym_path: /home/ishi-kai/wafer-space_dsm/tg_cmfb.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/tg_cmfb.sch
+.subckt tg_cmfb CP VSS VB VA VDD CN
+*.PININFO CP:I CN:I VSS:B VDD:B VB:B VA:B
+M1 VB CN VA VDD pfet_03v3 L=0.28u W=3u nf=1
+M2 VB CP VA VSS nfet_03v3 L=0.28u W=1u nf=1
+.ends
+

@@ -1,0 +1,17 @@
+v {xschem version=3.4.0 file_version=1.2}
+G {}
+K {type=primitive
+format="@name @pinlist @model"
+template="name=X1 model=gf180mcu_fd_sc_mcu7t5v0__filltie"}
+V {}
+S {}
+E {}
+B 4 -80 -50 80 50 {fill=false}
+T {filltie} 0 0 0 0 0.4 0.4 {hcenter=true vcenter=true}
+T {@name} 85 -70 0 0 0.25 0.25 {}
+L 4 0 -70 0 -50 {}
+B 5 -2.5 -72.5 2.5 -67.5 {name=VDD dir=inout sim_pinnumber=1}
+T {VDD} 0 -40 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 0 70 0 50 {}
+B 5 -2.5 67.5 2.5 72.5 {name=VSS dir=inout sim_pinnumber=2}
+T {VSS} 0 40 0 0 0.25 0.25 {hcenter=true vcenter=true}

@@ -1,0 +1,38 @@
+v {xschem version=3.4.0 file_version=1.2}
+G {}
+K {type=primitive
+format="@name @pinlist @model"
+template="name=X1 model=gf180mcu_fd_sc_mcu7t5v0__or4_2"}
+V {}
+S {}
+E {}
+B 4 -80 -60 80 60 {fill=false}
+T {or4_2} 0 0 0 0 0.4 0.4 {hcenter=true vcenter=true}
+T {@name} 85 -80 0 0 0.25 0.25 {}
+L 4 -100 -30 -80 -30 {}
+B 5 -102.5 -32.5 -97.5 -27.5 {name=A1 dir=in sim_pinnumber=1}
+T {A1} -63 -30 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 -100 -10 -80 -10 {}
+B 5 -102.5 -12.5 -97.5 -7.5 {name=A2 dir=in sim_pinnumber=2}
+T {A2} -63 -10 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 -100 10 -80 10 {}
+B 5 -102.5 7.5 -97.5 12.5 {name=A3 dir=in sim_pinnumber=3}
+T {A3} -63 10 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 -100 30 -80 30 {}
+B 5 -102.5 27.5 -97.5 32.5 {name=A4 dir=in sim_pinnumber=4}
+T {A4} -63 30 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 100 0 80 0 {}
+B 5 97.5 -2.5 102.5 2.5 {name=Z dir=out sim_pinnumber=5}
+T {Z} 63 0 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 -40 -80 -40 -60 {}
+B 5 -42.5 -82.5 -37.5 -77.5 {name=VDD dir=inout sim_pinnumber=6}
+T {VDD} -40 -50 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 40 -80 40 -60 {}
+B 5 37.5 -82.5 42.5 -77.5 {name=VNW dir=inout sim_pinnumber=7}
+T {VNW} 40 -50 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 -40 80 -40 60 {}
+B 5 -42.5 77.5 -37.5 82.5 {name=VSS dir=inout sim_pinnumber=9}
+T {VSS} -40 50 0 0 0.25 0.25 {hcenter=true vcenter=true}
+L 4 40 80 40 60 {}
+B 5 37.5 77.5 42.5 82.5 {name=VPW dir=inout sim_pinnumber=8}
+T {VPW} 40 50 0 0 0.25 0.25 {hcenter=true vcenter=true}

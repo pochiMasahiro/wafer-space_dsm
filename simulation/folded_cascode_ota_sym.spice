@@ -1,0 +1,21 @@
+** sch_path: /home/ishi-kai/wafer-space_dsm/folded_cascode_ota_sym.sch
+.subckt folded_cascode_ota_sym VDD vbp2 vbp1 vbp3 Vop Von VP VN vbn1 vbn2 VSS
+*.PININFO VDD:B VSS:B VP:I VN:I vbp1:I vbn2:I vbp2:I vbp3:I vbn1:I Von:O Vop:O
+M1 net1 vbp1 VDD VDD pfet_03v3 L=0.6u W=100u nf=10
+M2 foldp VP net1 VDD pfet_03v3 L=0.28u W=200u nf=20
+M3 foldn VN net1 VDD pfet_03v3 L=0.28u W=200u nf=20
+M11 net2 vbp2 VDD VDD pfet_03v3 L=5u W=100u nf=5
+M9 Vop vbp3 net2 VDD pfet_03v3 L=0.6u W=120u nf=10
+M10 net3 vbp2 VDD VDD pfet_03v3 L=5u W=100u nf=5
+M8 Von vbp3 net3 VDD pfet_03v3 L=0.6u W=120u nf=10
+M12 foldp vbn2 VSS VSS nfet_03v3 L=0.6u W=10u nf=2
+M13 foldn vbn2 VSS VSS nfet_03v3 L=0.6u W=10u nf=2
+M14 Von vbn1 foldp VSS nfet_03v3 L=0.6u W=10u nf=2
+M15 Vop vbn1 foldn VSS nfet_03v3 L=0.6u W=10u nf=2
+**** begin user architecture code
+
+.include /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+
+**** end user architecture code
+.ends

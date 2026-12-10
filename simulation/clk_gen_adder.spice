@@ -1,0 +1,91 @@
+** sch_path: /home/ishi-kai/wafer-space_dsm/clk_gen_adder.sch
+.subckt clk_gen_adder CLK SMP ADD EN RST VDD CMP VSS DCLK
+*.PININFO CLK:I VDD:B VSS:B SMP:O ADD:O RST:O CMP:O DCLK:O EN:I
+X3 CLK_BUF net1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X4 net1 net2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X1 net2 net8 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X2 D9 net3 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X5 net3 net4 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X6 net4 net10 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X8 D20 net5 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X10 D22 net6 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X11 net6 net7 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X12 net7 D29 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X13 net8 net9 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X14 net9 D9 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyb_4
+X15 net10 net11 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X16 net11 net12 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X17 net12 D19 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X7 net5 D22 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyb_4
+X9 D19 D20 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyb_4
+X18 D29 net13 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X19 net13 net14 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X20 net14 D35 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X21 D35 net15 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X22 net15 D38 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X26 D19 net16 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X27 D38 net17 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X28 D20 net18 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X29 D38 net19 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X30 net19 net20 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X31 net20 net21 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X32 net21 D47 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X34 D47 net22 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X45 CLK_BUF D9 net16 EN_BUF SMP VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and4_4
+X23 CLK_BUF D22 net17 EN_BUF ADD VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and4_4
+X24 CLK_BUF D35 net22 EN_BUF DCLK VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and4_4
+X33 CLK_BUF D29 net17 EN_BUF CMP VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and4_4
+X35 CLK_BUF net18 EN_BUF RST VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__and3_4
+X25 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X36 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X37 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X38 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X39 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X40 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_16
+X41 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X42 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X43 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X44 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X46 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X47 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X48 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X49 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X50 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+X51 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X52 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X53 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_4
+X54 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X55 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X56 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X57 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X58 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X59 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X60 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X61 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X62 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X63 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X64 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X65 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X66 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X67 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X68 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X69 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X70 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X71 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X72 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X73 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X74 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X75 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X76 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X77 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X78 CLK CLK_BUF VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_20
+X79 EN EN_BUF VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_16
+**** begin user architecture code
+
+.include /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.include /home/ishi-kai/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
+
+**** end user architecture code
+.ends

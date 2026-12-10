@@ -1,0 +1,15 @@
+* LVS-only reference derived from strongarm_latch(1).spice
+* W is total width; nf folded into W. Do not use for simulation.
+.SUBCKT STRONGARM_LATCH CMP VDD VINN VINP VON VOP VSS
+M1 net1 CMP VSS VSS nfet_03v3 L=0.28u W=8u
+M2 net2 VINP net1 VSS nfet_03v3 L=0.5u W=2u
+M3 net3 VINN net1 VSS nfet_03v3 L=0.5u W=2u
+M6 VON VOP VDD VDD pfet_03v3 L=0.28u W=4u
+M7 VOP VON VDD VDD pfet_03v3 L=0.28u W=4u
+M8 VOP CMP VDD VDD pfet_03v3 L=0.28u W=2u
+M9 net3 CMP VDD VDD pfet_03v3 L=0.28u W=2u
+M10 net2 CMP VDD VDD pfet_03v3 L=0.28u W=2u
+M11 VON CMP VDD VDD pfet_03v3 L=0.28u W=2u
+M4 VON VOP net2 VSS nfet_03v3 L=0.5u W=2u
+M5 VOP VON net3 VSS nfet_03v3 L=0.5u W=2u
+.ENDS STRONGARM_LATCH

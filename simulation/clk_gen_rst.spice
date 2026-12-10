@@ -1,0 +1,17 @@
+** sch_path: /home/ishi-kai/wafer-space_dsm/clk_gen_rst.sch
+.subckt clk_gen_rst EN RESETP RESET RESETN VDD VSS
+*.PININFO VDD:B VSS:B RESET:I EN:O RESETP:O RESETN:O
+X48 RESET RESETP VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+X50 RESET RESETN VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X51 RESET EN VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+X1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_8
+**** begin user architecture code
+
+.include /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.include /home/ishi-kai/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
+
+**** end user architecture code
+.ends

@@ -1,0 +1,49 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 01:12
+
+* cell FOLDED_CASCODE_OTA_SYM
+* pin VBN1
+* pin VBN2
+* pin VBP1
+* pin VBP2
+* pin VBP3
+* pin VDD
+* pin VN
+* pin VON
+* pin VOP
+* pin VP
+* pin VSS
+.SUBCKT FOLDED_CASCODE_OTA_SYM VBN1 VBN2 VBP1 VBP2 VBP3 VDD VN VON VOP VP VSS
+* device instance $1 r0 *1 -15.76,-13.525 pfet_03v3
+M$1 \$7 VP \$24 VDD pfet_03v3 L=0.28U W=200U AS=55.9P AD=53.6P PS=221.18U
++ PD=210.72U
+* device instance $21 r0 *1 0.56,-13.525 pfet_03v3
+M$21 \$8 VN \$24 VDD pfet_03v3 L=0.28U W=200U AS=53.6P AD=55.9P PS=210.72U
++ PD=221.18U
+* device instance $41 r0 *1 -13.51,-35.2 nfet_03v3
+M$41 \$7 VBN1 VON VSS nfet_03v3 L=0.6U W=10U AS=4.35P AD=4.35P PS=16.74U
++ PD=16.74U
+* device instance $43 m90 *1 13.51,-35.2 nfet_03v3
+M$43 \$8 VBN1 VOP VSS nfet_03v3 L=0.6U W=10U AS=4.35P AD=4.35P PS=16.74U
++ PD=16.74U
+* device instance $45 m90 *1 -12.39,-42.235 nfet_03v3
+M$45 \$7 VBN2 VSS VSS nfet_03v3 L=0.6U W=10U AS=4.35P AD=4.35P PS=16.74U
++ PD=16.74U
+* device instance $47 r0 *1 12.39,-42.235 nfet_03v3
+M$47 \$8 VBN2 VSS VSS nfet_03v3 L=0.6U W=10U AS=4.35P AD=4.35P PS=16.74U
++ PD=16.74U
+* device instance $49 r0 *1 -33.56,10.325 pfet_03v3
+M$49 \$22 VBP2 VDD VDD pfet_03v3 L=5U W=100U AS=33.8P AD=33.8P PS=123.38U
++ PD=123.38U
+* device instance $54 r0 *1 11.48,10.325 pfet_03v3
+M$54 VDD VBP2 \$26 VDD pfet_03v3 L=5U W=100U AS=33.8P AD=33.8P PS=123.38U
++ PD=123.38U
+* device instance $59 r0 *1 20.07,-14.28 pfet_03v3
+M$59 VOP VBP3 \$26 VDD pfet_03v3 L=0.6U W=120U AS=35.88P AD=35.88P PS=137.98U
++ PD=137.98U
+* device instance $69 r0 *1 -30.15,-14.28 pfet_03v3
+M$69 VON VBP3 \$22 VDD pfet_03v3 L=0.6U W=120U AS=35.88P AD=35.88P PS=137.98U
++ PD=137.98U
+* device instance $79 r0 *1 -5.04,11.17 pfet_03v3
+M$79 \$24 VBP1 VDD VDD pfet_03v3 L=0.6U W=100U AS=29.9P AD=29.9P PS=115.98U
++ PD=115.98U
+.ENDS FOLDED_CASCODE_OTA_SYM

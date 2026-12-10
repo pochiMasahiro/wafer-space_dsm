@@ -1,0 +1,210 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 10/12/2026 02:28
+
+* cell LAYOUT_SC_INTEG_OTA
+* pin PH1N
+* pin PH1N_CMFB
+* pin PH1P
+* pin PH1P_CMFB
+* pin PH2N
+* pin PH2N_CMFB
+* pin PH2P
+* pin PH2P_CMFB
+* pin RESETN
+* pin RESETP
+* pin SUB
+* pin VBN1
+* pin VBN2
+* pin VBP1
+* pin VBP2
+* pin VBP3
+* pin VCM
+* pin VDACN
+* pin VDACP
+* pin VDD
+* pin VN
+* pin VON
+* pin VOP
+* pin VP
+.SUBCKT LAYOUT_SC_INTEG_OTA PH1N PH1N_CMFB PH1P PH1P_CMFB PH2N PH2N_CMFB PH2P
++ PH2P_CMFB RESETN RESETP SUB VBN1 VBN2 VBP1 VBP2 VBP3 VCM VDACN VDACP VDD VN
++ VON VOP VP
+* cell instance $1 r0 *1 -27.96,199.665
+X$1 RESETP \$27 RESETN \$26 VON VP VN VOP VDACN VDACP VCM PH2P PH1P VDD PH1N
++ PH2N SUB SC_INTEG
+* cell instance $2 r0 *1 0,0
+X$2 VDD VON VOP \$26 \$27 VBP3 VBP1 VBP2 VBN1 VCM VBN2 PH2P_CMFB PH1P_CMFB
++ PH2N_CMFB PH1N_CMFB SUB LAYOUT_OTA_CMFB
+.ENDS LAYOUT_SC_INTEG_OTA
+
+* cell SC_INTEG
+* pin RESETP
+* pin VPOP
+* pin RESETN
+* pin VNOP
+* pin VON
+* pin VP
+* pin VN
+* pin VOP
+* pin VDACN
+* pin VDACP
+* pin VCM
+* pin PH2P
+* pin PH1P
+* pin VDD
+* pin PH1N
+* pin PH2N
+* pin VSS
+.SUBCKT SC_INTEG RESETP VPOP RESETN VNOP VON VP VN VOP VDACN VDACP VCM PH2P
++ PH1P VDD PH1N PH2N VSS
+* cell instance $244 r0 *1 15.6,-30.25
+X$244 VON VPOP VSS RESETP RESETN VDD TG_2nd
+* cell instance $245 r0 *1 69.6,-30.25
+X$245 VNOP VOP VSS RESETP RESETN VDD TG_2nd
+* cell instance $246 r0 *1 63.6,-30.25
+X$246 \$52 VN VSS PH1P PH1N VDD TG_2nd
+* cell instance $247 r0 *1 57.6,-30.25
+X$247 VDACN \$52 VSS PH2P PH2N VDD TG_2nd
+* cell instance $248 r0 *1 51.6,-30.25
+X$248 \$36 VCM VSS PH1P PH1N VDD TG_2nd
+* cell instance $249 r0 *1 45.6,-30.25
+X$249 VNOP \$36 VSS PH2P PH2N VDD TG_2nd
+* cell instance $250 r0 *1 39.6,-30.25
+X$250 \$35 VPOP VSS PH2P PH2N VDD TG_2nd
+* cell instance $251 r0 *1 33.6,-30.25
+X$251 VCM \$35 VSS PH1P PH1N VDD TG_2nd
+* cell instance $252 r0 *1 27.6,-30.25
+X$252 \$42 VDACP VSS PH2P PH2N VDD TG_2nd
+* cell instance $253 r0 *1 21.6,-30.25
+X$253 VP \$42 VSS PH1P PH1N VDD TG_2nd
+* device instance $1 r0 *1 67.6,117.6 cap_mim_2f0fF
+C$1 VOP VNOP 4.95616e-12 cap_mim_2f0fF A=2478.08P P=281.6U
+* device instance $2 r0 *1 67.6,67.6 cap_mim_2f0fF
+C$2 \$52 \$36 2.47808e-12 cap_mim_2f0fF A=1239.04P P=140.8U
+* device instance $3 r0 *1 17.6,17.6 cap_mim_2f0fF
+C$3 VON VPOP 4.95616e-12 cap_mim_2f0fF A=2478.08P P=281.6U
+* device instance $4 r0 *1 17.6,67.6 cap_mim_2f0fF
+C$4 \$42 \$35 2.47808e-12 cap_mim_2f0fF A=1239.04P P=140.8U
+.ENDS SC_INTEG
+
+* cell LAYOUT_OTA_CMFB
+* pin VDD
+* pin VON
+* pin VOP
+* pin VN
+* pin VP
+* pin VBP3
+* pin VBP1
+* pin VBP2
+* pin VBN1
+* pin VCM
+* pin VBN2
+* pin PH2P
+* pin PH1P
+* pin PH2N
+* pin PH1N
+* pin VSS
+.SUBCKT LAYOUT_OTA_CMFB VDD VON VOP VN VP VBP3 VBP1 VBP2 VBN1 VCM VBN2 PH2P
++ PH1P PH2N PH1N VSS
+* cell instance $2 r0 *1 14.67,103.005
+X$2 VSS \$17 VBN1 VOP VON VDD VP VN VBP1 VBP3 VBP2 FOLDED_CASCODE_OTA_SYM
+* cell instance $11 r0 *1 0.67,3.205
+X$11 VCM \$I10 VSS PH1N PH1P VDD TG_CMFB
+* cell instance $12 r0 *1 28.67,3.205
+X$12 \$I9 VCM VSS PH1N PH1P VDD TG_CMFB
+* cell instance $17 r0 *1 20.67,3.205
+X$17 \$I12 VBN2 VSS PH1N PH1P VDD TG_CMFB
+* cell instance $18 r0 *1 8.67,3.205
+X$18 VBN2 \$I11 VSS PH1N PH1P VDD TG_CMFB
+* cell instance $39 r0 *1 24.67,3.205
+X$39 VOP \$I9 VSS PH2N PH2P VDD TG_CMFB
+* cell instance $40 r0 *1 16.67,3.205
+X$40 \$17 \$I12 VSS PH2N PH2P VDD TG_CMFB
+* cell instance $41 r0 *1 12.67,3.205
+X$41 \$I11 \$17 VSS PH2N PH2P VDD TG_CMFB
+* cell instance $42 r0 *1 4.67,3.205
+X$42 \$I10 VON VSS PH2N PH2P VDD TG_CMFB
+* device instance $1 r0 *1 -3.33,29.98 cap_mim_2f0fF
+C$1 \$I10 \$I11 9.3845e-14 cap_mim_2f0fF A=46.9225P P=27.4U
+* device instance $2 r0 *1 8.67,29.98 cap_mim_2f0fF
+C$2 VON \$17 9.3845e-14 cap_mim_2f0fF A=46.9225P P=27.4U
+* device instance $3 r0 *1 20.67,29.98 cap_mim_2f0fF
+C$3 VOP \$17 9.3845e-14 cap_mim_2f0fF A=46.9225P P=27.4U
+* device instance $4 r0 *1 32.67,29.98 cap_mim_2f0fF
+C$4 \$I9 \$I12 9.3845e-14 cap_mim_2f0fF A=46.9225P P=27.4U
+.ENDS LAYOUT_OTA_CMFB
+
+* cell TG_2nd
+* pin VA
+* pin VB
+* pin VSS
+* pin CP
+* pin CN
+* pin 
+.SUBCKT TG_2nd VA VB VSS CP CN \$I17
+* device instance $1 r0 *1 0,7.75 pfet_03v3
+M$1 VB CN VA \$I17 pfet_03v3 L=0.28U W=6U AS=3.9P AD=3.9P PS=13.3U PD=13.3U
+* device instance $2 r0 *1 0,0.75 nfet_03v3
+M$2 VB CP VA VSS nfet_03v3 L=0.28U W=2U AS=1.22P AD=1.22P PS=5.22U PD=5.22U
+.ENDS TG_2nd
+
+* cell FOLDED_CASCODE_OTA_SYM
+* pin VSS
+* pin VBN2
+* pin VBN1
+* pin VOP
+* pin VON
+* pin VDD
+* pin VP
+* pin VN
+* pin VBP1
+* pin VBP3
+* pin VBP2
+.SUBCKT FOLDED_CASCODE_OTA_SYM VSS VBN2 VBN1 VOP VON VDD VP VN VBP1 VBP3 VBP2
+* device instance $1 r0 *1 -15.76,-13.525 pfet_03v3
+M$1 \$7 VP \$24 VDD pfet_03v3 L=0.28U W=200U AS=55.9P AD=53.6P PS=221.18U
++ PD=210.72U
+* device instance $21 r0 *1 0.56,-13.525 pfet_03v3
+M$21 \$8 VN \$24 VDD pfet_03v3 L=0.28U W=200U AS=53.6P AD=55.9P PS=210.72U
++ PD=221.18U
+* device instance $41 r0 *1 -13.51,-35.2 nfet_03v3
+M$41 \$7 VBN1 VON VSS nfet_03v3 L=0.6U W=10U AS=4.35P AD=4.35P PS=16.74U
++ PD=16.74U
+* device instance $43 m90 *1 13.51,-35.2 nfet_03v3
+M$43 \$8 VBN1 VOP VSS nfet_03v3 L=0.6U W=10U AS=4.35P AD=4.35P PS=16.74U
++ PD=16.74U
+* device instance $45 m90 *1 -12.39,-42.235 nfet_03v3
+M$45 \$7 VBN2 VSS VSS nfet_03v3 L=0.6U W=10U AS=4.35P AD=4.35P PS=16.74U
++ PD=16.74U
+* device instance $47 r0 *1 12.39,-42.235 nfet_03v3
+M$47 \$8 VBN2 VSS VSS nfet_03v3 L=0.6U W=10U AS=4.35P AD=4.35P PS=16.74U
++ PD=16.74U
+* device instance $49 r0 *1 -33.56,10.325 pfet_03v3
+M$49 \$22 VBP2 VDD VDD pfet_03v3 L=5U W=100U AS=33.8P AD=33.8P PS=123.38U
++ PD=123.38U
+* device instance $54 r0 *1 11.48,10.325 pfet_03v3
+M$54 VDD VBP2 \$26 VDD pfet_03v3 L=5U W=100U AS=33.8P AD=33.8P PS=123.38U
++ PD=123.38U
+* device instance $59 r0 *1 20.07,-14.28 pfet_03v3
+M$59 VOP VBP3 \$26 VDD pfet_03v3 L=0.6U W=120U AS=35.88P AD=35.88P PS=137.98U
++ PD=137.98U
+* device instance $69 r0 *1 -30.15,-14.28 pfet_03v3
+M$69 VON VBP3 \$22 VDD pfet_03v3 L=0.6U W=120U AS=35.88P AD=35.88P PS=137.98U
++ PD=137.98U
+* device instance $79 r0 *1 -5.04,11.17 pfet_03v3
+M$79 \$24 VBP1 VDD VDD pfet_03v3 L=0.6U W=100U AS=29.9P AD=29.9P PS=115.98U
++ PD=115.98U
+.ENDS FOLDED_CASCODE_OTA_SYM
+
+* cell TG_CMFB
+* pin VA
+* pin VB
+* pin VSS
+* pin CN
+* pin CP
+* pin 
+.SUBCKT TG_CMFB VA VB VSS CN CP \$I9
+* device instance $1 r0 *1 0,6.25 pfet_03v3
+M$1 VB CN VA \$I9 pfet_03v3 L=0.28U W=3U AS=1.95P AD=1.95P PS=7.3U PD=7.3U
+* device instance $2 r0 *1 0,1.25 nfet_03v3
+M$2 VB CP VA VSS nfet_03v3 L=0.28U W=1U AS=0.61P AD=0.61P PS=3.22U PD=3.22U
+.ENDS TG_CMFB

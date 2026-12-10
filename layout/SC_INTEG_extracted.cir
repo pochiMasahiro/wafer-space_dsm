@@ -1,0 +1,65 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 10/12/2026 00:34
+
+* cell SC_INTEG
+* pin PH1N
+* pin PH1P
+* pin PH2N
+* pin PH2P
+* pin RESETN
+* pin RESETP
+* pin VCM
+* pin VDACN
+* pin VDACP
+* pin VDD
+* pin VN
+* pin VNOP
+* pin VON
+* pin VOP
+* pin VP
+* pin VPOP
+* pin VSS
+.SUBCKT SC_INTEG PH1N PH1P PH2N PH2P RESETN RESETP VCM VDACN VDACP VDD VN VNOP
++ VON VOP VP VPOP VSS
+* cell instance $244 r0 *1 15.6,-30.25
+X$244 VON VPOP VSS RESETP RESETN VDD TG_2nd
+* cell instance $245 r0 *1 69.6,-30.25
+X$245 VNOP VOP VSS RESETP RESETN VDD TG_2nd
+* cell instance $246 r0 *1 63.6,-30.25
+X$246 \$52 VN VSS PH1P PH1N VDD TG_2nd
+* cell instance $247 r0 *1 57.6,-30.25
+X$247 VDACN \$52 VSS PH2P PH2N VDD TG_2nd
+* cell instance $248 r0 *1 51.6,-30.25
+X$248 \$36 VCM VSS PH1P PH1N VDD TG_2nd
+* cell instance $249 r0 *1 45.6,-30.25
+X$249 VNOP \$36 VSS PH2P PH2N VDD TG_2nd
+* cell instance $250 r0 *1 39.6,-30.25
+X$250 \$35 VPOP VSS PH2P PH2N VDD TG_2nd
+* cell instance $251 r0 *1 33.6,-30.25
+X$251 VCM \$35 VSS PH1P PH1N VDD TG_2nd
+* cell instance $252 r0 *1 27.6,-30.25
+X$252 \$42 VDACP VSS PH2P PH2N VDD TG_2nd
+* cell instance $253 r0 *1 21.6,-30.25
+X$253 VP \$42 VSS PH1P PH1N VDD TG_2nd
+* device instance $1 r0 *1 67.6,117.6 cap_mim_2f0fF
+C$1 VOP VNOP 4.95616e-12 cap_mim_2f0fF A=2478.08P P=281.6U
+* device instance $2 r0 *1 67.6,67.6 cap_mim_2f0fF
+C$2 \$52 \$36 2.47808e-12 cap_mim_2f0fF A=1239.04P P=140.8U
+* device instance $3 r0 *1 17.6,17.6 cap_mim_2f0fF
+C$3 VON VPOP 4.95616e-12 cap_mim_2f0fF A=2478.08P P=281.6U
+* device instance $4 r0 *1 17.6,67.6 cap_mim_2f0fF
+C$4 \$42 \$35 2.47808e-12 cap_mim_2f0fF A=1239.04P P=140.8U
+.ENDS SC_INTEG
+
+* cell TG_2nd
+* pin VA
+* pin VB
+* pin VSS
+* pin CP
+* pin CN
+* pin 
+.SUBCKT TG_2nd VA VB VSS CP CN \$I17
+* device instance $1 r0 *1 0,7.75 pfet_03v3
+M$1 VB CN VA \$I17 pfet_03v3 L=0.28U W=6U AS=3.9P AD=3.9P PS=13.3U PD=13.3U
+* device instance $2 r0 *1 0,0.75 nfet_03v3
+M$2 VB CP VA VSS nfet_03v3 L=0.28U W=2U AS=1.22P AD=1.22P PS=5.22U PD=5.22U
+.ENDS TG_2nd

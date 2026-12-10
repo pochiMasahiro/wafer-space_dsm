@@ -1,0 +1,31 @@
+* Ideal positive-edge triggerd D type flip-flop
+
+.subckt ideal_dff D CLK Q
+
+AADC [D CLK] [dd dclk] ADC_MODEL
+
+AFF dd dclk null null dq null DFF_MODEL
+
+ADAC [dq] [Q] DAC_MODEL
+
+.model ADC_MODEL adc_bridge(
++ in_low=0.8
++ in_high=2.0
++ )
+
+.model DFF_MODEL d_dff(
++ clk_delay=100p
++ rise_delay=100p
++ fall_delay=100p
++ ic=0
++ )
+
+.model DAC_MODEL dac_bridge(
++ out_low=0
++ out_high=3.3
++ out_undef=1.65
++ t_rise=100p
++ t_fall=100p
++ )
+
+.ends ideal_dff

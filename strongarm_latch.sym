@@ -1,0 +1,35 @@
+v {xschem version=3.4.8RC file_version=1.3}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+spectre_format="@name ( @pinlist ) @symname"
+template="name=x1"
+}
+V {}
+S {}
+F {}
+E {}
+L 4 -100 -20 -80 -20 {}
+L 4 -100 20 -80 20 {}
+L 4 20 40 20 60 {}
+L 4 70 -20 90 -20 {}
+L 4 70 20 90 20 {}
+L 7 -20 40 -20 60 {}
+L 7 0 40 0 60 {}
+B 5 -102.5 -22.5 -97.5 -17.5 {name=VINN dir=in}
+B 5 -102.5 17.5 -97.5 22.5 {name=VINP dir=in}
+B 5 17.5 57.5 22.5 62.5 {name=CMP dir=in}
+B 5 87.5 -22.5 92.5 -17.5 {name=VON dir=out}
+B 5 87.5 17.5 92.5 22.5 {name=VOP dir=out}
+B 5 -22.5 57.5 -17.5 62.5 {name=VDD dir=inout}
+B 5 -2.5 57.5 2.5 62.5 {name=VSS dir=inout}
+P 4 5 70 -40 -80 -40 -80 40 70 40 70 -40 {}
+T {@symname} -45.5 -36 0 0 0.3 0.3 {}
+T {@name} -25 -12 0 0 0.2 0.2 {}
+T {VINN} -75 -24 0 0 0.2 0.2 {}
+T {VINP} -75 16 0 0 0.2 0.2 {}
+T {CMP} 24 35 1 1 0.2 0.2 {}
+T {VON} 65 -24 0 1 0.2 0.2 {}
+T {VOP} 65 16 0 1 0.2 0.2 {}
+T {VDD} -16 35 1 1 0.2 0.2 {}
+T {VSS} 4 35 1 1 0.2 0.2 {}

@@ -1,0 +1,27 @@
+v {xschem version=3.4.0 file_version=1.2}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=X1"
+spice_sym_def="tcleval(.include $::IDEAL_DIGITAL_ROOT/ideal_dff.spice)"
+}
+V {}
+S {}
+E {}
+L 4 -30 -40 30 -40 {}
+L 4 30 -40 30 40 {}
+L 4 30 40 -30 40 {}
+L 4 -30 40 -30 -40 {}
+L 4 -50 -20 -30 -20 {}
+L 4 -50 20 -30 20 {}
+L 4 30 -20 50 -20 {}
+L 4 -30 10 -20 20 {}
+L 4 -20 20 -30 30 {}
+B 5 -52.5 -22.5 -47.5 -17.5 {name=D dir=in sim_pinnumber=1}
+B 5 -52.5 17.5 -47.5 22.5 {name=CLK dir=in sim_pinnumber=2}
+B 5 47.5 -22.5 52.5 -17.5 {name=Q dir=out sim_pinnumber=3}
+T {D} -24 -28 0 0 0.2 0.2 {}
+T {Q} 12 -28 0 0 0.2 0.2 {}
+T {CLK} -15 12 0 0 0.15 0.15 {}
+T {@name} -30 -55 0 0 0.2 0.2 {}
+T {@symname} -35 45 0 0 0.2 0.2 {}

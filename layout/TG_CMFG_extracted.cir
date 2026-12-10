@@ -1,0 +1,64 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 02:43
+
+* cell TG_CMFG
+.SUBCKT TG_CMFG
+* cell instance $1 r0 *1 -0.33,0.75
+X$1 CP VA VB VSS nfet
+* cell instance $2 r0 *1 -0.54,1.245
+X$2 VA VIA_M1_M2
+* cell instance $3 r0 *1 -0.54,7.23
+X$3 VA VIA_M1_M2
+* cell instance $4 r0 *1 -0.54,6.23
+X$4 VA VIA_M1_M2
+* cell instance $5 r0 *1 -0.54,5.23
+X$5 VA VIA_M1_M2
+* cell instance $6 r0 *1 -0.33,4.75
+X$6 VA VB CN VDD pfet
+* cell instance $7 r0 *1 0.54,1.25
+X$7 VB VIA_M1_M2
+* cell instance $8 r0 *1 0.54,7.23
+X$8 VB VIA_M1_M2
+* cell instance $9 r0 *1 0.54,6.23
+X$9 VB VIA_M1_M2
+* cell instance $10 r0 *1 0.54,5.23
+X$10 VB VIA_M1_M2
+* cell instance $11 r0 *1 0,9.45
+X$11 VDD NP_TAP
+* cell instance $12 r0 *1 0,-0.95
+X$12 VSS PP_TAP
+.ENDS TG_CMFG
+
+* cell VIA_M1_M2
+* pin 
+.SUBCKT VIA_M1_M2 \$1
+.ENDS VIA_M1_M2
+
+* cell PP_TAP
+* pin SUB
+.SUBCKT PP_TAP SUB
+.ENDS PP_TAP
+
+* cell NP_TAP
+* pin 
+.SUBCKT NP_TAP \$1
+.ENDS NP_TAP
+
+* cell pfet
+* pin 
+* pin 
+* pin 
+* pin 
+.SUBCKT pfet \$1 \$2 \$3 \$4
+* device instance $1 r0 *1 0.33,1.5 pfet_03v3
+M$1 \$2 \$3 \$1 \$4 pfet_03v3 L=0.28U W=3U AS=1.95P AD=1.95P PS=7.3U PD=7.3U
+.ENDS pfet
+
+* cell nfet
+* pin 
+* pin 
+* pin 
+* pin SUB
+.SUBCKT nfet \$1 \$2 \$3 SUB
+* device instance $1 r0 *1 0.33,0.5 nfet_03v3
+M$1 \$3 \$1 \$2 SUB nfet_03v3 L=0.28U W=1U AS=0.61P AD=0.61P PS=3.22U PD=3.22U
+.ENDS nfet

@@ -1,0 +1,36 @@
+** sch_path: /home/ishi-kai/wafer-space_dsm/sc_integ.sch
+.subckt sc_integ VP VN Vop PH1P Von PH1N VPOP PH2P VNOP PH2N RESETP RESETN vcm VDACP VDACN VDD VSS
+*.PININFO VNOP:O VPOP:O PH1P:I PH2P:I vcm:I PH1N:I PH2N:I VDD:B VSS:B VDACP:I VDACN:I VP:I VN:I RESETP:I RESETN:I Vop:I Von:I
+C1 VNOP Vop cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+C2 VNOP Vop cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+C3 VPOP Von cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+C4 VPOP Von cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+C5 net4 net3 cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+C6 net2 net1 cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+x20 RESETP VSS Von VPOP VDD RESETN tg_2nd
+x32 RESETP VSS Vop VNOP VDD RESETN tg_2nd
+x1 PH2P VSS VPOP net1 VDD PH2N tg_2nd
+x2 PH2P VSS VNOP net3 VDD PH2N tg_2nd
+x3 PH1P VSS net4 VN VDD PH1N tg_2nd
+x4 PH1P VSS net2 VP VDD PH1N tg_2nd
+x5 PH2P VSS VDACP net2 VDD PH2N tg_2nd
+x6 PH1P VSS vcm net1 VDD PH1N tg_2nd
+x7 PH2P VSS VDACN net4 VDD PH2N tg_2nd
+x8 PH1P VSS vcm net3 VDD PH1N tg_2nd
+**** begin user architecture code
+
+.include /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+
+**** end user architecture code
+.ends
+
+* expanding   symbol:  tg_2nd.sym # of pins=6
+** sym_path: /home/ishi-kai/wafer-space_dsm/tg_2nd.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/tg_2nd.sch
+.subckt tg_2nd CP VSS VB VA VDD CN
+*.PININFO VA:I VB:O CP:I CN:I VSS:B VDD:B
+M1 VB CN VA VDD pfet_03v3 L=0.28u W=6u nf=1
+M2 VB CP VA VSS nfet_03v3 L=0.28u W=2u nf=1
+.ends
+

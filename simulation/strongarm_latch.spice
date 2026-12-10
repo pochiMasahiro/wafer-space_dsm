@@ -1,0 +1,23 @@
+** sch_path: /home/ishi-kai/wafer-space_dsm/strongarm_latch.sch
+.subckt strongarm_latch VINN VINP CMP VON VOP VDD VSS
+*.PININFO VINN:I VINP:I CMP:I VON:O VOP:O VDD:B VSS:B
+M1 net1 CMP VSS VSS nfet_03v3 L=0.28u W=2u nf=4
+M2 net2 VINP net1 VSS nfet_03v3 L=0.5u W=2.0u nf=1
+M3 net3 VINN net1 VSS nfet_03v3 L=0.5u W=2.0u nf=1
+M6 VON VOP VDD VDD pfet_03v3 L=0.28u W=2u nf=2
+M7 VOP VON VDD VDD pfet_03v3 L=0.28u W=2u nf=2
+M8 VOP CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1
+M9 net3 CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1
+M10 net2 CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1
+M11 VON CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1
+M4 VON VOP net2 VSS nfet_03v3 L=0.5u W=2.0u nf=1
+M5 VOP VON net3 VSS nfet_03v3 L=0.5u W=2.0u nf=1
+**** begin user architecture code
+
+.include /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.include /home/ishi-kai/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
+
+**** end user architecture code
+.ends

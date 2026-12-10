@@ -1,0 +1,35 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 10/12/2026 10:47
+
+* cell STRONGARM_LATCH
+* pin CMP
+* pin VDD
+* pin VINN
+* pin VINP
+* pin VON
+* pin VOP
+* pin VSS
+.SUBCKT STRONGARM_LATCH CMP VDD VINN VINP VON VOP VSS
+* device instance $1 r0 *1 4.67,17.005 pfet_03v3
+M$1 VDD CMP VOP VDD pfet_03v3 L=0.28U W=2U AS=1.3P AD=0.84P PS=5.3U PD=2.84U
+* device instance $2 r0 *1 5.79,17.005 pfet_03v3
+M$2 \$12 CMP VDD VDD pfet_03v3 L=0.28U W=2U AS=0.84P AD=1.3P PS=2.84U PD=5.3U
+* device instance $3 r0 *1 -1.57,17.005 pfet_03v3
+M$3 VON VOP VDD VDD pfet_03v3 L=0.28U W=4U AS=1.82P AD=1.36P PS=7.82U PD=5.36U
+* device instance $5 r0 *1 0.35,17.005 pfet_03v3
+M$5 VOP VON VDD VDD pfet_03v3 L=0.28U W=4U AS=1.36P AD=1.82P PS=5.36U PD=7.82U
+* device instance $7 r0 *1 -6.21,17.005 pfet_03v3
+M$7 VDD CMP \$10 VDD pfet_03v3 L=0.28U W=2U AS=1.3P AD=0.84P PS=5.3U PD=2.84U
+* device instance $8 r0 *1 -5.09,17.005 pfet_03v3
+M$8 VON CMP VDD VDD pfet_03v3 L=0.28U W=2U AS=0.84P AD=1.3P PS=2.84U PD=5.3U
+* device instance $9 r0 *1 1.4,6.365 nfet_03v3
+M$9 \$12 VINN \$5 VSS nfet_03v3 L=0.5U W=2U AS=1.22P AD=1.22P PS=5.22U PD=5.22U
+* device instance $10 r0 *1 -1.82,11.445 nfet_03v3
+M$10 VON VOP \$10 VSS nfet_03v3 L=0.5U W=2U AS=1.22P AD=1.22P PS=5.22U PD=5.22U
+* device instance $11 r0 *1 1.4,11.445 nfet_03v3
+M$11 \$12 VON VOP VSS nfet_03v3 L=0.5U W=2U AS=1.22P AD=1.22P PS=5.22U PD=5.22U
+* device instance $12 r0 *1 -1.41,1.285 nfet_03v3
+M$12 \$5 CMP VSS VSS nfet_03v3 L=0.28U W=8U AS=2.78P AD=2.78P PS=12.78U
++ PD=12.78U
+* device instance $16 r0 *1 -1.82,6.365 nfet_03v3
+M$16 \$5 VINP \$10 VSS nfet_03v3 L=0.5U W=2U AS=1.22P AD=1.22P PS=5.22U PD=5.22U
+.ENDS STRONGARM_LATCH

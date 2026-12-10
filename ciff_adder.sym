@@ -1,0 +1,47 @@
+v {xschem version=3.4.8RC file_version=1.3}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+spectre_format="@name ( @pinlist ) @symname"
+template="name=x1"
+}
+V {}
+S {}
+F {}
+E {}
+L 4 -110 -40 -90 -40 {}
+L 4 80 -20 100 -20 {}
+L 4 -110 -20 -90 -20 {}
+L 4 0 70 0 90 {}
+L 4 40 70 40 90 {}
+L 4 20 70 20 90 {}
+L 4 -110 20 -90 20 {}
+L 4 80 20 100 20 {}
+L 4 -110 40 -90 40 {}
+L 7 -40 70 -40 90 {}
+L 7 -20 70 -20 90 {}
+B 5 -42.5 87.5 -37.5 92.5 {name=VDD dir=inout}
+B 5 -112.5 -42.5 -107.5 -37.5 {name=VON1 dir=in}
+B 5 97.5 -22.5 102.5 -17.5 {name=SUMP dir=out}
+B 5 -22.5 87.5 -17.5 92.5 {name=VSS dir=inout}
+B 5 -112.5 -22.5 -107.5 -17.5 {name=VOP2 dir=in}
+B 5 -2.5 87.5 2.5 92.5 {name=RST dir=in}
+B 5 37.5 87.5 42.5 92.5 {name=SMP dir=in}
+B 5 17.5 87.5 22.5 92.5 {name=ADD dir=in}
+B 5 -112.5 17.5 -107.5 22.5 {name=VOP1 dir=in}
+B 5 97.5 17.5 102.5 22.5 {name=SUMN dir=out}
+B 5 -112.5 37.5 -107.5 42.5 {name=VON2 dir=in}
+P 4 5 80 -70 -90 -70 -90 70 80 70 80 -70 {}
+T {@symname} -53 -56 0 0 0.3 0.3 {}
+T {@name} -35 -32 0 0 0.2 0.2 {}
+T {VDD} -36 65 1 1 0.2 0.2 {}
+T {VON1} -85 -44 0 0 0.2 0.2 {}
+T {SUMP} 75 -24 0 1 0.2 0.2 {}
+T {VSS} -16 65 1 1 0.2 0.2 {}
+T {VOP2} -85 -24 0 0 0.2 0.2 {}
+T {RST} 4 65 1 1 0.2 0.2 {}
+T {SMP} 44 65 1 1 0.2 0.2 {}
+T {ADD} 24 65 1 1 0.2 0.2 {}
+T {VOP1} -85 16 0 0 0.2 0.2 {}
+T {SUMN} 75 16 0 1 0.2 0.2 {}
+T {VON2} -85 36 0 0 0.2 0.2 {}
