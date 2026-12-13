@@ -1,0 +1,52 @@
+** sch_path: /home/ishi-kai/wafer-space_dsm/layout_dac.sch
+.subckt layout_dac VDD VSS VREFP VREFN VINP VDACP VINN VDACN CMP DCLK DFB DNfb
+*.PININFO DCLK:I CMP:I VDD:B VSS:B VREFP:I VREFN:I VINP:I VINN:I VDACP:O VDACN:O DFB:O DNfb:O
+x21 VINP VINN CMP lon lop VDD VSS strongarm_latch
+X22 lop DCLK net1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dffq_1
+X25 lon DCLK net2 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__dffq_1
+X24 net1 DFB VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+* noconn #net2
+x9 DFB VSS VDACP VREFP VDD DNfb tg_2nd
+x2 DNfb VSS VDACN VREFP VDD DFB tg_2nd
+x3 DFB VSS VDACN VREFN VDD DNfb tg_2nd
+x4 DNfb VSS VDACP VREFN VDD DFB tg_2nd
+X5 net1 DNfb VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+X1 VDD VDD VSS VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+**** begin user architecture code
+
+.include /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.include /home/ishi-kai/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
+
+**** end user architecture code
+.ends
+
+* expanding   symbol:  strongarm_latch.sym # of pins=7
+** sym_path: /home/ishi-kai/wafer-space_dsm/strongarm_latch.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/strongarm_latch.sch
+.subckt strongarm_latch VINN VINP CMP VON VOP VDD VSS
+*.PININFO VINN:I VINP:I CMP:I VON:O VOP:O VDD:B VSS:B
+M1 net1 CMP VSS VSS nfet_03v3 L=0.28u W=8u nf=4
+M2 net2 VINP net1 VSS nfet_03v3 L=0.5u W=2.0u nf=1
+M3 net3 VINN net1 VSS nfet_03v3 L=0.5u W=2.0u nf=1
+M6 VON VOP VDD VDD pfet_03v3 L=0.28u W=4u nf=2
+M7 VOP VON VDD VDD pfet_03v3 L=0.28u W=4u nf=2
+M8 VOP CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1
+M9 net3 CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1
+M10 net2 CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1
+M11 VON CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1
+M4 VON VOP net2 VSS nfet_03v3 L=0.5u W=2.0u nf=1
+M5 VOP VON net3 VSS nfet_03v3 L=0.5u W=2.0u nf=1
+.ends
+
+
+* expanding   symbol:  tg_2nd.sym # of pins=6
+** sym_path: /home/ishi-kai/wafer-space_dsm/tg_2nd.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/tg_2nd.sch
+.subckt tg_2nd CP VSS VB VA VDD CN
+*.PININFO VA:I VB:O CP:I CN:I VSS:B VDD:B
+M1 VB CN VA VDD pfet_03v3 L=0.28u W=6u nf=1
+M2 VB CP VA VSS nfet_03v3 L=0.28u W=2u nf=1
+.ends
+

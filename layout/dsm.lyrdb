@@ -3,7 +3,7 @@
  <description/>
  <original-file/>
  <generator>drc: script='/home/ishi-kai/.klayout/tech/drc/gf180mcu.drc'</generator>
- <top-cell>CLK_GEN_ADDER</top-cell>
+ <top-cell>DSM</top-cell>
  <tags>
  </tags>
  <categories>
@@ -1588,6 +1588,27 @@
   <category>
    <name>DCF.1a</name>
    <description>DCF.1a : All area between active polygons (COMP) (with spacing greater than equal to this rule)must be filled with "Dummy COMP" (see exceptions): 20</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>DCF.1b</name>
+   <description>DCF.1b : Global density for active layers (COMP+ Dummy COMP) shall be &gt;= 25%</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>PL.8</name>
+   <description>PL.8 : Poly2 coverage over the entire die shall be 14%.
+                  Dummy poly2 lines must be added to meet the minimum poly2 density requirement. : 14%</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>M1.4</name>
+   <description>M1.4 : Metal1 coverage over the entire die shall be &gt;30%
+                  (Refer to section 13.0 for Dummy Metal fill guidelines.
+                   Customer needs to ensure enough dummy metal to satisfy Metal1 coverage) : 30%</description>
    <categories>
    </categories>
   </category>
@@ -4750,7 +4771,7 @@
  </categories>
  <cells>
   <cell>
-   <name>CLK_GEN_ADDER</name>
+   <name>DSM</name>
    <variant/>
    <layout-name/>
    <references>
@@ -4760,62 +4781,194 @@
  <items>
   <item>
    <tags/>
-   <category>'M2.4'</category>
-   <cell>CLK_GEN_ADDER</cell>
+   <category>'DCF.1a'</category>
+   <cell>DSM</cell>
    <visited>false</visited>
    <multiplicity>1</multiplicity>
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-7.7,-15.09;-7.7,24.405;137.8,24.405;137.8,-15.09)</value>
+    <value>polygon: (39.81,-92.32;39.81,131.12;76.57,131.12;76.57,85.775;127.88,85.775;127.88,-92.32)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'DCF.1a'</category>
+   <cell>DSM</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-29.745,-92.32;-29.745,23.585;-22.405,23.585;-22.405,-22.63;5.975,-22.63;5.975,23.585;39.81,23.585;39.81,-92.32/29.11,-35.125;35.89,-35.125;35.89,13.655;29.11,13.655)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'DCF.1a'</category>
+   <cell>DSM</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-29.745,23.585;-29.745,139.49;39.81,139.49;39.81,23.585;5.975,23.585;5.975,23.91;-6.295,23.91;-6.295,71.125;-13.075,71.125;-13.075,23.91;-22.405,23.91;-22.405,23.585/1.44,79.46;8.22,79.46;8.22,114.8;1.44,114.8)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'DCF.1a'</category>
+   <cell>DSM</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (9.255,139.49;9.255,142.865;39.81,142.865;39.81,139.49)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'DCF.1a'</category>
+   <cell>DSM</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-269.94,-92.32;-269.94,168.22;-29.745,168.22;-29.745,-92.32/-170.31,-28.155;-123.31,-28.155;-123.31,-1.155;-170.31,-1.155/-196.31,21.895;-97.31,21.895;-97.31,113.895;-196.31,113.895/-183.84,137.555;-109.84,137.555;-109.84,167.555;-183.84,167.555)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'DCF.1a'</category>
+   <cell>DSM</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (26.585,168.22;26.585,181.565;15.485,181.565;15.485,169.49;-29.745,169.49;-29.745,417.98;127.88,417.98;127.88,229.755;76.57,229.755;76.57,168.22)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'DCF.1a'</category>
+   <cell>DSM</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-269.94,168.22;-269.94,417.98;-194.57,417.98;-194.57,337.66;-124.57,337.66;-124.57,350.66;-151.57,350.66;-151.57,417.98;-29.745,417.98;-29.745,168.22)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'DCF.1a'</category>
+   <cell>DSM</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-173.715,365.66;-173.715,396.66;-152.57,396.66;-152.57,365.66)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'DCF.1b'</category>
+   <cell>DSM</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-269.94,-92.32;-269.94,417.98;127.88,417.98;127.88,-92.32)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'PL.8'</category>
+   <cell>DSM</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-269.94,-92.32;-269.94,417.98;127.88,417.98;127.88,-92.32)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M1.4'</category>
+   <cell>DSM</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-269.94,-92.32;-269.94,417.98;127.88,417.98;127.88,-92.32)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.4'</category>
+   <cell>DSM</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-269.94,-92.32;-269.94,417.98;127.88,417.98;127.88,-92.32)</value>
    </values>
   </item>
   <item>
    <tags/>
    <category>'M3.4'</category>
-   <cell>CLK_GEN_ADDER</cell>
+   <cell>DSM</cell>
    <visited>false</visited>
    <multiplicity>1</multiplicity>
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-7.7,-15.09;-7.7,24.405;137.8,24.405;137.8,-15.09)</value>
+    <value>polygon: (-269.94,-92.32;-269.94,417.98;127.88,417.98;127.88,-92.32)</value>
    </values>
   </item>
   <item>
    <tags/>
    <category>'M4.4'</category>
-   <cell>CLK_GEN_ADDER</cell>
+   <cell>DSM</cell>
    <visited>false</visited>
    <multiplicity>1</multiplicity>
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-7.7,-15.09;-7.7,24.405;137.8,24.405;137.8,-15.09)</value>
+    <value>polygon: (-269.94,-92.32;-269.94,417.98;127.88,417.98;127.88,-92.32)</value>
    </values>
   </item>
   <item>
    <tags/>
    <category>'M5.4'</category>
-   <cell>CLK_GEN_ADDER</cell>
+   <cell>DSM</cell>
    <visited>false</visited>
    <multiplicity>1</multiplicity>
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-7.7,-15.09;-7.7,24.405;137.8,24.405;137.8,-15.09)</value>
+    <value>polygon: (-269.94,-92.32;-269.94,417.98;127.88,417.98;127.88,-92.32)</value>
    </values>
   </item>
   <item>
    <tags/>
    <category>'MT.3'</category>
-   <cell>CLK_GEN_ADDER</cell>
+   <cell>DSM</cell>
    <visited>false</visited>
    <multiplicity>1</multiplicity>
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-7.7,-15.09;-7.7,24.405;137.8,24.405;137.8,-15.09)</value>
+    <value>polygon: (-269.94,-92.32;-269.94,417.98;127.88,417.98;127.88,-92.32)</value>
    </values>
   </item>
  </items>

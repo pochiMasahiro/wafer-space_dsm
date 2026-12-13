@@ -1,0 +1,332 @@
+** sch_path: /home/ishi-kai/wafer-space_dsm/dsm_1st_flat_sym.sch
+**.subckt dsm_1st_flat_sym
+V1 VDD 0 3.3
+V4 vbp1 0 2.25
+V6 vbn1 0 1.9
+V7 vbp2 0 1.915
+V8 vbp3 0 1.38
+V10 vcm 0 1.65
+V2 PH1P_CMFB 0 DC 0 AC 0.5 0 PULSE(0 3.3 1n 0.2n 0.2n 36n 81.380208n)
+V3 PH2P_CMFB 0 DC 0 AC 0.5 180 PULSE(0 3.3 42n 0.2n 0.2n 36n 81.380208n)
+V5 vbn2 0 1.1218
+V12 VP 0 {1.65 + VIND/2}
+V13 VN 0 {1.65 - VIND/2}
+V9 VREFP 0 2.15
+V11 VREFN 0 1.15
+X19 DFB DNfb VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+V14 net3 0 DC 0 AC 0.5 0 PULSE(0 3.3 23n 0.2n 0.2n 10n 81.380208n)
+V16 net4 0 DC 0 AC 0.5 180 PULSE(0 3.3 10n 0.2n 0.2n 10n 81.380208n)
+x21 Vop Von CMP lon lop VDD 0 strongarm_latch
+X22 lop dclk DFB VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dffq_1
+X23 CMP net5 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X24 net5 net6 VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+X25 lon dclk dod VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dffq_1
+X31 net6 dclk VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__dlyd_4
+V15 net2 0 DC 0 AC 0.5 180 PULSE(0 3.3 29n 0.2n 0.2n 8n 81.380208n)
+V18 RESETP 0 PWL(0 3.3 2u 3.3 2.002u 0)
+X35 net2 EN CMP VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__and2_1
+X36 net4 EN SMP VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__and2_1
+X37 net3 EN ADD VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__and2_1
+X38 net1 EN RSTADD VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__and2_1
+V19 net1 0 DC 0 AC 0.5 0 PULSE(0 3.3 0n 0.2n 0.2n 21n 81.380208n)
+X39 PH2P PH2N VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+X40 PH2P_CMFB EN PH2P VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__and2_1
+X42 PH1P_CMFB EN PH1P VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__and2_1
+X43 RESETP RESETN VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+X44 RESETP EN VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+X46 PH1P PH1N VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+X41 PH1P_CMFB PH1N_CMFB VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+X45 PH2P_CMFB PH2N_CMFB VDD VDD 0 0 gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+x1 VP VN Vop Von PH1P PH1N PH2P PH2N RESETP RESETN vcm VDACP VDACN VDD 0 vbp1 PH1P_CMFB vbp2 PH1N_CMFB vbp3 PH2P_CMFB PH2N_CMFB
++ vbn1 vbn2 layout_sc_integ_ota
+x2 DFB 0 VDACN VREFN VDD DNfb tg_2nd
+x3 DNfb 0 VDACN VREFP VDD DFB tg_2nd
+x4 DFB 0 VDACP VREFP VDD DNfb tg_2nd
+x5 DNfb 0 VDACP VREFN VDD DFB tg_2nd
+**** begin user architecture code
+
+.include /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.include /home/ishi-kai/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
+
+
+
+.param VIND=250m
+
+
+
+
+.option savecurrent
+.options noinit
+#.save v(vop) v(von) v(von2) v(vop2) v(dfb)
+.control
+save all
+tran 50p 5u 0 50p
+let vod1 = v(vop) - v(von)
+let vcm1 = (v(vop)+v(von))/2
+
+
+#let sumd = v(vinp) - v(vinn)
+#let dacd = v(vdacp) - v(vdacn)
+
+#plot V(RSTP) V(PH1P) V(PH2P)
+
+plot vod1
+#plot sumd
+plot v(dfb)
+#plot dacd
+#plot vcm1 vcm2
+
+meas tran dfb_avg AVG v(dfb) FROM=5u TO=100u
+let density = dfb_avg / 3.3
+let density_percent = density * 100
+
+let vin_est = 2*density-1
+print density_percent
+print vin_est
+.endc
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  strongarm_latch.sym # of pins=7
+** sym_path: /home/ishi-kai/wafer-space_dsm/strongarm_latch.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/strongarm_latch.sch
+.subckt strongarm_latch VINN VINP CMP VON VOP VDD VSS
+*.ipin VINN
+*.ipin VINP
+*.ipin CMP
+*.opin VON
+*.opin VOP
+*.iopin VDD
+*.iopin VSS
+XM1 net1 CMP VSS VSS nfet_03v3 L=0.28u W=2u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM2 net2 VINP net1 VSS nfet_03v3 L=0.5u W=2.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM3 net3 VINN net1 VSS nfet_03v3 L=0.5u W=2.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM6 VON VOP VDD VDD pfet_03v3 L=0.28u W=2u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM7 VOP VON VDD VDD pfet_03v3 L=0.28u W=2u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM8 VOP CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM9 net3 CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM10 net2 CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM11 VON CMP VDD VDD pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM4 VON VOP net2 VSS nfet_03v3 L=0.5u W=2.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM5 VOP VON net3 VSS nfet_03v3 L=0.5u W=2.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+
+* expanding   symbol:  layout_sc_integ_ota.sym # of pins=24
+** sym_path: /home/ishi-kai/wafer-space_dsm/layout_sc_integ_ota.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/layout_sc_integ_ota.sch
+.subckt layout_sc_integ_ota VP VN Vop Von PH1P PH1N PH2P PH2N RESETP RESETN VCM VDACP VDACN VDD VSS vbp1 PH1P_CMFB vbp2 PH1N_CMFB
++ vbp3 PH2P_CMFB PH2N_CMFB vbn1 vbn2
+*.opin Von
+*.opin Vop
+*.ipin PH1P
+*.ipin PH2P
+*.ipin VCM
+*.ipin PH1N
+*.ipin PH2N
+*.iopin VDD
+*.iopin VSS
+*.ipin VDACP
+*.ipin VDACN
+*.ipin VP
+*.ipin VN
+*.ipin RESETP
+*.ipin RESETN
+*.ipin PH1P_CMFB
+*.ipin PH2P_CMFB
+*.ipin PH1N_CMFB
+*.ipin PH2N_CMFB
+*.ipin vbp1
+*.ipin vbp3
+*.ipin vbp2
+*.ipin vbn1
+*.ipin vbn2
+x11 VP VN Vop PH1P Von PH1N net2 PH2P net1 PH2N RESETP RESETN VCM VDACP VDACN VDD VSS sc_integ
+x1 vbn2 Vop Von PH1P_CMFB net2 PH1N_CMFB PH2P_CMFB PH2N_CMFB net1 VCM vbp2 vbp1 vbn1 vbp3 VSS VDD layout_ota_cmfb
+.ends
+
+
+* expanding   symbol:  tg_2nd.sym # of pins=6
+** sym_path: /home/ishi-kai/wafer-space_dsm/tg_2nd.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/tg_2nd.sch
+.subckt tg_2nd CP VSS VB VA VDD CN
+*.ipin VA
+*.opin VB
+*.ipin CP
+*.ipin CN
+*.iopin VSS
+*.iopin VDD
+XM1 VB CN VA VDD pfet_03v3 L=0.28u W=6u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM2 VB CP VA VSS nfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+
+* expanding   symbol:  sc_integ.sym # of pins=17
+** sym_path: /home/ishi-kai/wafer-space_dsm/sc_integ.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/sc_integ.sch
+.subckt sc_integ VP VN Vop PH1P Von PH1N VPOP PH2P VNOP PH2N RESETP RESETN vcm VDACP VDACN VDD VSS
+*.opin VNOP
+*.opin VPOP
+*.ipin PH1P
+*.ipin PH2P
+*.ipin vcm
+*.ipin PH1N
+*.ipin PH2N
+*.iopin VDD
+*.iopin VSS
+*.ipin VDACP
+*.ipin VDACN
+*.ipin VP
+*.ipin VN
+*.ipin RESETP
+*.ipin RESETN
+*.ipin Vop
+*.ipin Von
+XC1 VNOP Vop cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+XC2 VNOP Vop cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+XC3 VPOP Von cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+XC4 VPOP Von cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+XC5 net4 net3 cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+XC6 net2 net1 cap_mim_2f0_m4m5_noshield c_width=35.2e-6 c_length=35.2e-6
+x20 RESETP VSS Von VPOP VDD RESETN tg_2nd
+x32 RESETP VSS Vop VNOP VDD RESETN tg_2nd
+x1 PH2P VSS VPOP net1 VDD PH2N tg_2nd
+x2 PH2P VSS VNOP net3 VDD PH2N tg_2nd
+x3 PH1P VSS net4 VN VDD PH1N tg_2nd
+x4 PH1P VSS net2 VP VDD PH1N tg_2nd
+x5 PH2P VSS VDACP net2 VDD PH2N tg_2nd
+x6 PH1P VSS vcm net1 VDD PH1N tg_2nd
+x7 PH2P VSS VDACN net4 VDD PH2N tg_2nd
+x8 PH1P VSS vcm net3 VDD PH1N tg_2nd
+.ends
+
+
+* expanding   symbol:  layout_ota_cmfb.sym # of pins=16
+** sym_path: /home/ishi-kai/wafer-space_dsm/layout_ota_cmfb.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/layout_ota_cmfb.sch
+.subckt layout_ota_cmfb vbn2 vop von PH1P VP PH1N PH2P PH2N VN vcm vbp2 vbp1 vbn1 vbp3 VSS VDD
+*.iopin VDD
+*.iopin VSS
+*.ipin VP
+*.ipin VN
+*.ipin vbp1
+*.ipin vbn2
+*.ipin vbp2
+*.ipin vbp3
+*.ipin vbn1
+*.opin von
+*.opin vop
+*.ipin PH1P
+*.ipin PH2P
+*.ipin vcm
+*.ipin PH1N
+*.ipin PH2N
+x1 VDD vbp2 vbp1 vbp3 vop von VP VN vbn1 vbn2_in VSS folded_cascode_ota_sym
+x10 vbn2_in vbn2 vop von PH1P PH1N PH2P PH2N vcm VDD VSS tg_sc-cmfb
+.ends
+
+
+* expanding   symbol:  folded_cascode_ota_sym.sym # of pins=11
+** sym_path: /home/ishi-kai/wafer-space_dsm/folded_cascode_ota_sym.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/folded_cascode_ota_sym.sch
+.subckt folded_cascode_ota_sym VDD vbp2 vbp1 vbp3 Vop Von VP VN vbn1 vbn2 VSS
+*.iopin VDD
+*.iopin VSS
+*.ipin VP
+*.ipin VN
+*.ipin vbp1
+*.ipin vbn2
+*.ipin vbp2
+*.ipin vbp3
+*.ipin vbn1
+*.opin Von
+*.opin Vop
+XM1 net1 vbp1 VDD VDD pfet_03v3 L=0.6u W=100u nf=10 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM2 foldp VP net1 VDD pfet_03v3 L=0.28u W=200u nf=20 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM3 foldn VN net1 VDD pfet_03v3 L=0.28u W=200u nf=20 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM11 net2 vbp2 VDD VDD pfet_03v3 L=5u W=100u nf=5 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM9 Vop vbp3 net2 VDD pfet_03v3 L=0.6u W=120u nf=10 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM10 net3 vbp2 VDD VDD pfet_03v3 L=5u W=100u nf=5 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM8 Von vbp3 net3 VDD pfet_03v3 L=0.6u W=120u nf=10 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM12 foldp vbn2 VSS VSS nfet_03v3 L=0.6u W=10u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM13 foldn vbn2 VSS VSS nfet_03v3 L=0.6u W=10u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM14 Von vbn1 foldp VSS nfet_03v3 L=0.6u W=10u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM15 Vop vbn1 foldn VSS nfet_03v3 L=0.6u W=10u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+
+* expanding   symbol:  tg_sc-cmfb.sym # of pins=11
+** sym_path: /home/ishi-kai/wafer-space_dsm/tg_sc-cmfb.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/tg_sc-cmfb.sch
+.subckt tg_sc-cmfb vbn2_fb vbn2 VOP VON PH1P PH1N PH2P PH2N vcm VDD VSS
+*.iopin VDD
+*.iopin VSS
+*.ipin vbn2
+*.ipin VON
+*.ipin PH1P
+*.ipin PH2P
+*.ipin vcm
+*.ipin PH1N
+*.ipin PH2N
+*.opin vbn2_fb
+*.ipin VOP
+x2 PH2P VSS net2 VON VDD PH2N tg_cmfb
+x3 PH2P VSS net1 vbn2_fb VDD PH2N tg_cmfb
+x4 PH2P VSS net4 VOP VDD PH2N tg_cmfb
+x5 PH2P VSS net3 vbn2_fb VDD PH2N tg_cmfb
+x6 PH1P VSS vcm net4 VDD PH1N tg_cmfb
+x7 PH1P VSS vbn2 net3 VDD PH1N tg_cmfb
+x8 PH1P VSS vbn2 net1 VDD PH1N tg_cmfb
+x9 PH1P VSS vcm net2 VDD PH1N tg_cmfb
+XC1 net4 net3 cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+XC2 VOP vbn2_fb cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+XC3 VON vbn2_fb cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+XC4 net2 net1 cap_mim_2f0_m4m5_noshield c_width=6.85e-6 c_length=6.85e-6
+.ends
+
+
+* expanding   symbol:  tg_cmfb.sym # of pins=6
+** sym_path: /home/ishi-kai/wafer-space_dsm/tg_cmfb.sym
+** sch_path: /home/ishi-kai/wafer-space_dsm/tg_cmfb.sch
+.subckt tg_cmfb CP VSS VB VA VDD CN
+*.ipin CP
+*.ipin CN
+*.iopin VSS
+*.iopin VDD
+*.iopin VB
+*.iopin VA
+XM1 VB CN VA VDD pfet_03v3 L=0.28u W=3u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM2 VB CP VA VSS nfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+.end

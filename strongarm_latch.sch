@@ -72,7 +72,7 @@ N 455 795 655 795 {lab=VSS}
 N 520 240 520 335 {lab=VDD}
 C {gf180mcu_fd_pr/nfet_03v3.sym} 635 745 0 0 {name=M1
 L=0.28u
-W=2u
+W=8u
 nf=4
 m=1
 ad="'int((nf+1)/2) * W/nf * 0.18u'"
@@ -114,7 +114,7 @@ spiceprefix=X
 }
 C {gf180mcu_fd_pr/pfet_03v3.sym} 565 335 0 1 {name=M6
 L=0.28u
-W=2u
+W=4u
 nf=2
 m=1
 ad="'int((nf+1)/2) * W/nf * 0.18u'"
@@ -128,7 +128,7 @@ spiceprefix=X
 }
 C {gf180mcu_fd_pr/pfet_03v3.sym} 745 335 0 0 {name=M7
 L=0.28u
-W=2u
+W=4u
 nf=2
 m=1
 ad="'int((nf+1)/2) * W/nf * 0.18u'"

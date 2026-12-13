@@ -1,0 +1,25 @@
+** sch_path: /home/ishi-kai/wafer-space_dsm/layout_resi_bias.sch
+.subckt layout_resi_bias VDD VSS vcm vbp1 vbp2_vbn1 vbp3 vbn2 VREFP VREFN
+*.PININFO VDD:B VSS:B vcm:O vbp1:O vbp2_vbn1:O vbp3:O vbn2:O VREFP:B VREFN:B
+R1 net1 VDD VSS ppolyf_u r_width=2e-6 r_length=30e-6
+R2 net2 vbp1 VSS ppolyf_u r_width=2e-6 r_length=10e-6
+R3 net3 vbp2_vbn1 VSS ppolyf_u r_width=2e-6 r_length=14.855e-6
+R4 net4 vbp3 VSS ppolyf_u r_width=2e-6 r_length=7.43e-6
+R5 net5 vbn2 VSS ppolyf_u r_width=2e-6 r_length=32e-6
+R6 vcm VREFP VSS ppolyf_u r_width=2e-6 r_length=57.14e-6
+R7 VREFN vcm VSS ppolyf_u r_width=2e-6 r_length=57.14e-6
+R8 vbp1 net1 VSS ppolyf_u r_width=2e-6 r_length=30e-6
+R9 vbp2_vbn1 net2 VSS ppolyf_u r_width=2e-6 r_length=10e-6
+R10 vbp3 net3 VSS ppolyf_u r_width=2e-6 r_length=14.855e-6
+R11 vbn2 net4 VSS ppolyf_u r_width=2e-6 r_length=7.43e-6
+R12 VSS net5 VSS ppolyf_u r_width=2e-6 r_length=32e-6
+**** begin user architecture code
+
+.include /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.lib /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.include /home/ishi-kai/pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/spice/gf180mcu_fd_sc_mcu7t5v0.spice
+
+**** end user architecture code
+.ends

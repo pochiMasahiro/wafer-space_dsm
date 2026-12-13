@@ -1,10 +1,10 @@
 ** sch_path: /home/ishi-kai/wafer-space_dsm/layout_sc_integ_ota.sch
-.subckt layout_sc_integ_ota VP VN Vop Von PH1P PH1N PH2P PH2N RESETP RESETN VCM VDACP VDACN VDD VSS vbp1 PH1P_CMFB vbp2 PH1N_CMFB
+.subckt layout_sc_integ_ota VP VN Vop Von PH1P PH1N PH2P PH2N RESETP RESETN VCM VDACP VDACN VDD SUB vbp1 PH1P_CMFB vbp2 PH1N_CMFB
 + vbp3 PH2P_CMFB PH2N_CMFB vbn1 vbn2
-*.PININFO Von:O Vop:O PH1P:I PH2P:I VCM:I PH1N:I PH2N:I VDD:B VSS:B VDACP:I VDACN:I VP:I VN:I RESETP:I RESETN:I PH1P_CMFB:I
+*.PININFO Von:O Vop:O PH1P:I PH2P:I VCM:I PH1N:I PH2N:I VDD:B SUB:B VDACP:I VDACN:I VP:I VN:I RESETP:I RESETN:I PH1P_CMFB:I
 *+ PH2P_CMFB:I PH1N_CMFB:I PH2N_CMFB:I vbp1:I vbp3:I vbp2:I vbn1:I vbn2:I
-x2 VP VN Vop PH1P Von PH1N net2 PH2P net1 PH2N RESETP RESETN VCM VDACP VDACN VDD VSS sc_integ
-x3 vbn2 Vop Von PH1P_CMFB net2 PH1N_CMFB PH2P_CMFB PH2N_CMFB net1 VCM vbp2 vbp1 vbn1 vbp3 VSS VDD layout_ota_cmfb
+x11 VP VN Vop PH1P Von PH1N net2 PH2P net1 PH2N RESETP RESETN VCM VDACP VDACN VDD SUB sc_integ
+x1 vbn2 Vop Von PH1P_CMFB net2 PH1N_CMFB PH2P_CMFB PH2N_CMFB net1 VCM vbp2 vbp1 vbn1 vbp3 SUB VDD layout_ota_cmfb
 **** begin user architecture code
 
 .include "/home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice"
@@ -20,12 +20,12 @@ x3 vbn2 Vop Von PH1P_CMFB net2 PH1N_CMFB PH2P_CMFB PH2N_CMFB net1 VCM vbp2 vbp1 
 ** sch_path: /home/ishi-kai/wafer-space_dsm/sc_integ.sch
 .subckt sc_integ VP VN Vop PH1P Von PH1N VPOP PH2P VNOP PH2N RESETP RESETN vcm VDACP VDACN VDD VSS
 *.PININFO VNOP:O VPOP:O PH1P:I PH2P:I vcm:I PH1N:I PH2N:I VDD:B VSS:B VDACP:I VDACN:I VP:I VN:I RESETP:I RESETN:I Vop:I Von:I
-C1 VNOP Vop cap_mim_2f0fF W=35.2u L=35.2u C=2478.08f
-C2 VNOP Vop cap_mim_2f0fF W=35.2u L=35.2u C=2478.08f
-C3 VPOP Von cap_mim_2f0fF W=35.2u L=35.2u C=2478.08f
-C4 VPOP Von cap_mim_2f0fF W=35.2u L=35.2u C=2478.08f
-C5 net4 net3 cap_mim_2f0fF W=35.2u L=35.2u C=2478.08f
-C6 net2 net1 cap_mim_2f0fF W=35.2u L=35.2u C=2478.08f
+C1 VNOP Vop cap_mim_2f0fF c_width=35.2e-6 c_length=35.2e-6 C=2.47808e-12 W=35.2e-6 L=35.2e-6
+C2 VNOP Vop cap_mim_2f0fF c_width=35.2e-6 c_length=35.2e-6 C=2.47808e-12 W=35.2e-6 L=35.2e-6
+C3 VPOP Von cap_mim_2f0fF c_width=35.2e-6 c_length=35.2e-6 C=2.47808e-12 W=35.2e-6 L=35.2e-6
+C4 VPOP Von cap_mim_2f0fF c_width=35.2e-6 c_length=35.2e-6 C=2.47808e-12 W=35.2e-6 L=35.2e-6
+C5 net4 net3 cap_mim_2f0fF c_width=35.2e-6 c_length=35.2e-6 C=2.47808e-12 W=35.2e-6 L=35.2e-6
+C6 net2 net1 cap_mim_2f0fF c_width=35.2e-6 c_length=35.2e-6 C=2.47808e-12 W=35.2e-6 L=35.2e-6
 x20 RESETP VSS VPOP Von VDD RESETN tg_2nd
 x32 RESETP VSS Vop VNOP VDD RESETN tg_2nd
 x1 PH2P VSS VPOP net1 VDD PH2N tg_2nd
@@ -45,18 +45,19 @@ x8 PH1P VSS vcm net3 VDD PH1N tg_2nd
 .subckt layout_ota_cmfb vbn2 vop von PH1P VP PH1N PH2P PH2N VN vcm vbp2 vbp1 vbn1 vbp3 VSS VDD
 *.PININFO VDD:B VSS:B VP:I VN:I vbp1:I vbn2:I vbp2:I vbp3:I vbn1:I von:O vop:O PH1P:I PH2P:I vcm:I PH1N:I PH2N:I
 x1 VDD vbp2 vbp1 vbp3 vop von VP VN vbn1 vbn2_in VSS folded_cascode_ota_sym
-xCMFB_2 PH2P VSS von cmfb_net2 VDD PH2N tg_cmfb
-xCMFB_3 PH2P VSS vbn2_in cmfb_net1 VDD PH2N tg_cmfb
-xCMFB_4 PH2P VSS cmfb_net4 vop VDD PH2N tg_cmfb
-xCMFB_5 PH2P VSS cmfb_net3 vbn2_in VDD PH2N tg_cmfb
-xCMFB_6 PH1P VSS vcm cmfb_net4 VDD PH1N tg_cmfb
-xCMFB_7 PH1P VSS vbn2 cmfb_net3 VDD PH1N tg_cmfb
-xCMFB_8 PH1P VSS cmfb_net1 vbn2 VDD PH1N tg_cmfb
-xCMFB_9 PH1P VSS cmfb_net2 vcm VDD PH1N tg_cmfb
-CCMFB_1 cmfb_net4 cmfb_net3 cap_mim_2f0fF W=6.85u L=6.85u C=93.845f
-CCMFB_2 vop vbn2_in cap_mim_2f0fF W=6.85u L=6.85u C=93.845f
-CCMFB_3 von vbn2_in cap_mim_2f0fF W=6.85u L=6.85u C=93.845f
-CCMFB_4 cmfb_net2 cmfb_net1 cap_mim_2f0fF W=6.85u L=6.85u C=93.845f
+* Flattened tg_sc-cmfb for LVS; original connectivity retained
+xcmfb_2 PH2P VSS von cmfb_net2 VDD PH2N tg_cmfb
+xcmfb_3 PH2P VSS vbn2_in cmfb_net1 VDD PH2N tg_cmfb
+xcmfb_4 PH2P VSS cmfb_net4 vop VDD PH2N tg_cmfb
+xcmfb_5 PH2P VSS cmfb_net3 vbn2_in VDD PH2N tg_cmfb
+xcmfb_6 PH1P VSS vcm cmfb_net4 VDD PH1N tg_cmfb
+xcmfb_7 PH1P VSS vbn2 cmfb_net3 VDD PH1N tg_cmfb
+xcmfb_8 PH1P VSS cmfb_net1 vbn2 VDD PH1N tg_cmfb
+xcmfb_9 PH1P VSS cmfb_net2 vcm VDD PH1N tg_cmfb
+Ccmfb_1 cmfb_net4 cmfb_net3 cap_mim_2f0fF c_width=6.85e-6 c_length=6.85e-6 C=9.3845e-14 W=6.85e-6 L=6.85e-6
+Ccmfb_2 vop vbn2_in cap_mim_2f0fF c_width=6.85e-6 c_length=6.85e-6 C=9.3845e-14 W=6.85e-6 L=6.85e-6
+Ccmfb_3 von vbn2_in cap_mim_2f0fF c_width=6.85e-6 c_length=6.85e-6 C=9.3845e-14 W=6.85e-6 L=6.85e-6
+Ccmfb_4 cmfb_net2 cmfb_net1 cap_mim_2f0fF c_width=6.85e-6 c_length=6.85e-6 C=9.3845e-14 W=6.85e-6 L=6.85e-6
 .ends
 
 

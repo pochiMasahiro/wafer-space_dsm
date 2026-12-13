@@ -278,7 +278,7 @@ C {lab_pin.sym} 480 2650 1 0 {name=p47 sig_type=std_logic lab=VN
 
 }
 C {code_shown.sym} 450 2380 0 0 {name=s19 only_toplevel=false value="""
-.param VIND=10m
+.param VIND=300m
 """}
 C {lab_pin.sym} 1230 1310 3 0 {name=p48 sig_type=std_logic lab=vcm}
 C {gnd.sym} 1010 660 0 0 {name=l1 lab=0}
@@ -346,7 +346,7 @@ C {devices/code_shown.sym} 445 3070 0 0 {name=s1 only_toplevel=false value="""
 #.save v(vop) v(von) v(von2) v(vop2) v(dfb)
 .control
 save all
-tran 50p 10u 0 50p
+tran 50p 20u 0 50p
 let vod1 = v(vop) - v(von)
 let vcm1 = (v(vop)+v(von))/2
 
@@ -362,7 +362,7 @@ plot v(dfb)
 #plot dacd
 #plot vcm1 vcm2
 
-meas tran dfb_avg AVG v(dfb) FROM=5u TO=100u
+meas tran dfb_avg AVG v(dfb) FROM=5u TO=20u
 let density = dfb_avg / 3.3
 let density_percent = density * 100
 
@@ -611,17 +611,17 @@ C {lab_pin.sym} 1430 1310 3 0 {name=p191 sig_type=std_logic lab=PH2N_CMFB
 }
 C {lab_pin.sym} 650 780 3 0 {name=p44 sig_type=std_logic lab=VDACP
 }
-C {tg_2nd.sym} 1020 1060 0 0 {name=x2}
-C {tg_2nd.sym} 480 1060 0 0 {name=x3}
 C {tg_2nd.sym} 480 600 0 0 {name=x4}
 C {tg_2nd.sym} 1020 600 0 0 {name=x5}
 C {tg_2nd.sym} 870 710 1 0 {name=x6}
 C {tg_2nd.sym} 650 710 1 0 {name=x7}
-C {tg_2nd.sym} 650 1170 1 0 {name=x8}
-C {tg_2nd.sym} 870 1170 1 0 {name=x9}
 C {layout_ota_cmfb.sym} 1300 1220 0 0 {name=x1}
 C {tg_2nd.sym} 780 1560 0 0 {name=x10}
 C {tg_2nd.sym} 780 1780 0 0 {name=x11}
 C {tg_2nd.sym} 510 1560 0 0 {name=x12}
 C {tg_2nd.sym} 510 1780 0 0 {name=x13}
 C {lab_pin.sym} 850 1680 2 0 {name=p45 sig_type=std_logic lab=VDACN}
+C {tg_2nd.sym} 480 1060 0 0 {name=x2}
+C {tg_2nd.sym} 1020 1060 0 0 {name=x3}
+C {tg_2nd.sym} 870 1170 1 0 {name=x8}
+C {tg_2nd.sym} 650 1170 1 0 {name=x9}

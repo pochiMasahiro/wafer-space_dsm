@@ -3,8 +3,8 @@
 + vbp3 PH2P_CMFB PH2N_CMFB vbn1 vbn2
 *.PININFO Von:O Vop:O PH1P:I PH2P:I VCM:I PH1N:I PH2N:I VDD:B VSS:B VDACP:I VDACN:I VP:I VN:I RESETP:I RESETN:I PH1P_CMFB:I
 *+ PH2P_CMFB:I PH1N_CMFB:I PH2N_CMFB:I vbp1:I vbp3:I vbp2:I vbn1:I vbn2:I
-x2 VP VN Vop PH1P Von PH1N net2 PH2P net1 PH2N RESETP RESETN VCM VDACP VDACN VDD VSS sc_integ
-x3 vbn2 Vop Von PH1P_CMFB net2 PH1N_CMFB PH2P_CMFB PH2N_CMFB net1 VCM vbp2 vbp1 vbn1 vbp3 VSS VDD layout_ota_cmfb
+x11 VP VN Vop PH1P Von PH1N net2 PH2P net1 PH2N RESETP RESETN VCM VDACP VDACN VDD VSS sc_integ
+x1 vbn2 Vop Von PH1P_CMFB net2 PH1N_CMFB PH2P_CMFB PH2N_CMFB net1 VCM vbp2 vbp1 vbn1 vbp3 VSS VDD layout_ota_cmfb
 **** begin user architecture code
 
 .include /home/ishi-kai/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice

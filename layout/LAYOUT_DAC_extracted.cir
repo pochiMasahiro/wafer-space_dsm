@@ -1,0 +1,262 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 16:01
+
+* cell LAYOUT_DAC
+* pin CMP
+* pin DCLK
+* pin DFB
+* pin DNFB
+* pin VDACN
+* pin VDACP
+* pin VDD
+* pin VINN
+* pin VINP
+* pin VREFN
+* pin VREFP
+* pin VSS
+.SUBCKT LAYOUT_DAC CMP DCLK DFB DNFB VDACN VDACP VDD VINN VINP VREFN VREFP VSS
+* cell instance $67 r0 *1 -0.375,-0.11
+X$67 VDD CMP VINP VINN \$10 \$9 VSS STRONGARM_LATCH
+* cell instance $160 r270 *1 -34.025,21.61
+X$160 VSS \$I243 DCLK \$9 VDD VDD VSS gf180mcu_fd_sc_mcu7t5v0__dffq_1
+* cell instance $163 m45 *1 -34.025,22.73
+X$163 VSS \$I244 DCLK \$10 VDD VDD VSS gf180mcu_fd_sc_mcu7t5v0__dffq_1
+* cell instance $166 r90 *1 -34.425,14.33
+X$166 VSS VDD \$I243 DNFB VDD VSS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+* cell instance $170 m135 *1 -34.425,38.97
+X$170 VSS VDD VDD VSS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+* cell instance $172 r90 *1 -34.425,5.37
+X$172 VSS \$I243 DFB VDD VDD VSS gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+* cell instance $181 r0 *1 -74.005,9.195
+X$181 VREFP VDACP VSS DFB DNFB VDD TG_2nd
+* cell instance $182 m90 *1 -56.005,9.195
+X$182 VREFN VDACN VSS DFB DNFB VDD TG_2nd
+* cell instance $183 m90 *1 -68.005,9.195
+X$183 VREFN VDACP VSS DNFB DFB VDD TG_2nd
+* cell instance $184 r0 *1 -62.005,9.195
+X$184 VREFP VDACN VSS DNFB DFB VDD TG_2nd
+.ENDS LAYOUT_DAC
+
+* cell gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+* pin VSS
+* pin VDD
+* pin 
+* pin SUB
+.SUBCKT gf180mcu_fd_sc_mcu7t5v0__fillcap_32 VSS VDD \$20 SUB
+* device instance $1 r0 *1 16.8,2.97 pfet_05v0
+M$1 VDD \$9 \$17 \$20 pfet_05v0 L=1U W=1.22U AS=0.5368P AD=0.5368P PS=3.32U
++ PD=3.32U
+* device instance $2 r0 *1 10.08,2.97 pfet_05v0
+M$2 VDD \$6 \$14 \$20 pfet_05v0 L=1U W=1.22U AS=0.5368P AD=0.5368P PS=3.32U
++ PD=3.32U
+* device instance $3 r0 *1 3.36,2.97 pfet_05v0
+M$3 VDD \$3 \$11 \$20 pfet_05v0 L=1U W=1.22U AS=0.5368P AD=0.5368P PS=3.32U
++ PD=3.32U
+* device instance $4 r0 *1 12.32,2.97 pfet_05v0
+M$4 VDD \$7 \$15 \$20 pfet_05v0 L=1U W=1.22U AS=0.5368P AD=0.5368P PS=3.32U
++ PD=3.32U
+* device instance $5 r0 *1 5.6,2.97 pfet_05v0
+M$5 VDD \$4 \$12 \$20 pfet_05v0 L=1U W=1.22U AS=0.5368P AD=0.5368P PS=3.32U
++ PD=3.32U
+* device instance $6 r0 *1 14.56,2.97 pfet_05v0
+M$6 VDD \$8 \$16 \$20 pfet_05v0 L=1U W=1.22U AS=0.5368P AD=0.5368P PS=3.32U
++ PD=3.32U
+* device instance $7 r0 *1 1.12,2.97 pfet_05v0
+M$7 VDD \$2 \$10 \$20 pfet_05v0 L=1U W=1.22U AS=0.5368P AD=0.5368P PS=3.32U
++ PD=3.32U
+* device instance $8 r0 *1 7.84,2.97 pfet_05v0
+M$8 VDD \$5 \$13 \$20 pfet_05v0 L=1U W=1.22U AS=0.5368P AD=0.5368P PS=3.32U
++ PD=3.32U
+* device instance $9 r0 *1 16.8,0.75 nfet_05v0
+M$9 \$9 \$17 VSS SUB nfet_05v0 L=1U W=0.82U AS=0.3608P AD=0.3608P PS=2.52U
++ PD=2.52U
+* device instance $10 r0 *1 14.56,0.75 nfet_05v0
+M$10 \$8 \$16 VSS SUB nfet_05v0 L=1U W=0.82U AS=0.3608P AD=0.3608P PS=2.52U
++ PD=2.52U
+* device instance $11 r0 *1 1.12,0.75 nfet_05v0
+M$11 \$2 \$10 VSS SUB nfet_05v0 L=1U W=0.82U AS=0.3608P AD=0.3608P PS=2.52U
++ PD=2.52U
+* device instance $12 r0 *1 5.6,0.75 nfet_05v0
+M$12 \$4 \$12 VSS SUB nfet_05v0 L=1U W=0.82U AS=0.3608P AD=0.3608P PS=2.52U
++ PD=2.52U
+* device instance $13 r0 *1 7.84,0.75 nfet_05v0
+M$13 \$5 \$13 VSS SUB nfet_05v0 L=1U W=0.82U AS=0.3608P AD=0.3608P PS=2.52U
++ PD=2.52U
+* device instance $14 r0 *1 10.08,0.75 nfet_05v0
+M$14 \$6 \$14 VSS SUB nfet_05v0 L=1U W=0.82U AS=0.3608P AD=0.3608P PS=2.52U
++ PD=2.52U
+* device instance $15 r0 *1 12.32,0.75 nfet_05v0
+M$15 \$7 \$15 VSS SUB nfet_05v0 L=1U W=0.82U AS=0.3608P AD=0.3608P PS=2.52U
++ PD=2.52U
+* device instance $16 r0 *1 3.36,0.75 nfet_05v0
+M$16 \$3 \$11 VSS SUB nfet_05v0 L=1U W=0.82U AS=0.3608P AD=0.3608P PS=2.52U
++ PD=2.52U
+.ENDS gf180mcu_fd_sc_mcu7t5v0__fillcap_32
+
+* cell gf180mcu_fd_sc_mcu7t5v0__dffq_1
+* pin VSS
+* pin Q
+* pin CLK
+* pin D
+* pin VDD
+* pin 
+* pin SUB
+.SUBCKT gf180mcu_fd_sc_mcu7t5v0__dffq_1 VSS Q CLK D VDD \$19 SUB
+* device instance $1 r0 *1 14.99,2.97 pfet_05v0
+M$1 Q \$13 VDD \$19 pfet_05v0 L=0.5U W=1.22U AS=0.5368P AD=0.5368P PS=3.32U
++ PD=3.32U
+* device instance $2 r0 *1 4.15,2.815 pfet_05v0
+M$2 \$15 \$3 VDD \$19 pfet_05v0 L=0.5U W=0.36U AS=0.4554P AD=0.054P PS=3.25U
++ PD=0.66U
+* device instance $3 r0 *1 4.95,2.815 pfet_05v0
+M$3 \$5 D \$15 \$19 pfet_05v0 L=0.5U W=0.36U AS=0.054P AD=0.1872P PS=0.66U
++ PD=1.4U
+* device instance $4 r0 *1 6.49,2.815 pfet_05v0
+M$4 \$16 \$2 \$5 \$19 pfet_05v0 L=0.5U W=0.36U AS=0.1872P AD=0.0432P PS=1.4U
++ PD=0.6U
+* device instance $5 r0 *1 7.23,2.815 pfet_05v0
+M$5 VDD \$12 \$16 \$19 pfet_05v0 L=0.5U W=0.36U AS=0.0432P AD=0.1044P PS=0.6U
++ PD=0.94U
+* device instance $6 r0 *1 8.31,2.815 pfet_05v0
+M$6 \$12 \$5 VDD \$19 pfet_05v0 L=0.5U W=0.36U AS=0.1044P AD=0.1791P PS=0.94U
++ PD=1.355U
+* device instance $7 r0 *1 9.805,2.815 pfet_05v0
+M$7 \$7 \$2 \$12 \$19 pfet_05v0 L=0.5U W=0.36U AS=0.1791P AD=0.1665P PS=1.355U
++ PD=1.285U
+* device instance $8 r0 *1 11.23,2.815 pfet_05v0
+M$8 \$18 \$3 \$7 \$19 pfet_05v0 L=0.5U W=0.36U AS=0.1665P AD=0.0504P PS=1.285U
++ PD=0.64U
+* device instance $9 r0 *1 12.01,2.815 pfet_05v0
+M$9 VDD \$13 \$18 \$19 pfet_05v0 L=0.5U W=0.36U AS=0.0504P AD=0.23P PS=0.64U
++ PD=1.54U
+* device instance $10 r0 *1 13.25,3.035 pfet_05v0
+M$10 \$13 \$7 VDD \$19 pfet_05v0 L=0.5U W=0.8U AS=0.23P AD=0.352P PS=1.54U
++ PD=2.48U
+* device instance $11 r0 *1 0.97,2.792 pfet_05v0
+M$11 VDD CLK \$2 \$19 pfet_05v0 L=0.5U W=0.865U AS=0.3806P AD=0.2249P PS=2.61U
++ PD=1.385U
+* device instance $12 r0 *1 1.99,2.792 pfet_05v0
+M$12 \$3 \$2 VDD \$19 pfet_05v0 L=0.5U W=0.865U AS=0.2249P AD=0.3806P PS=1.385U
++ PD=2.61U
+* device instance $13 r0 *1 3.88,0.975 nfet_05v0
+M$13 \$4 \$2 VSS SUB nfet_05v0 L=0.6U W=0.36U AS=0.1584P AD=0.0432P PS=1.6U
++ PD=0.6U
+* device instance $14 r0 *1 4.72,0.975 nfet_05v0
+M$14 \$5 D \$4 SUB nfet_05v0 L=0.6U W=0.36U AS=0.0432P AD=0.207P PS=0.6U
++ PD=1.51U
+* device instance $15 r0 *1 6.34,0.975 nfet_05v0
+M$15 \$6 \$3 \$5 SUB nfet_05v0 L=0.6U W=0.36U AS=0.207P AD=0.0432P PS=1.51U
++ PD=0.6U
+* device instance $16 r0 *1 7.18,0.975 nfet_05v0
+M$16 \$6 \$12 VSS SUB nfet_05v0 L=0.6U W=0.36U AS=0.2637P AD=0.0432P PS=1.825U
++ PD=0.6U
+* device instance $17 r0 *1 8.74,0.975 nfet_05v0
+M$17 \$12 \$5 VSS SUB nfet_05v0 L=0.6U W=0.36U AS=0.2637P AD=0.0936P PS=1.825U
++ PD=0.88U
+* device instance $18 r0 *1 9.86,0.975 nfet_05v0
+M$18 \$7 \$3 \$12 SUB nfet_05v0 L=0.6U W=0.36U AS=0.0936P AD=0.0936P PS=0.88U
++ PD=0.88U
+* device instance $19 r0 *1 10.98,0.975 nfet_05v0
+M$19 \$8 \$2 \$7 SUB nfet_05v0 L=0.6U W=0.36U AS=0.0936P AD=0.0432P PS=0.88U
++ PD=0.6U
+* device instance $20 r0 *1 11.82,0.975 nfet_05v0
+M$20 \$8 \$13 VSS SUB nfet_05v0 L=0.6U W=0.36U AS=0.142P AD=0.0432P PS=1.14U
++ PD=0.6U
+* device instance $21 r0 *1 13.16,0.955 nfet_05v0
+M$21 \$13 \$7 VSS SUB nfet_05v0 L=0.6U W=0.4U AS=0.142P AD=0.176P PS=1.14U
++ PD=1.68U
+* device instance $22 r0 *1 15.1,0.75 nfet_05v0
+M$22 Q \$13 VSS SUB nfet_05v0 L=0.6U W=0.82U AS=0.3608P AD=0.3608P PS=2.52U
++ PD=2.52U
+* device instance $23 r0 *1 0.92,0.957 nfet_05v0
+M$23 VSS CLK \$2 SUB nfet_05v0 L=0.6U W=0.405U AS=0.1782P AD=0.1053P PS=1.69U
++ PD=0.925U
+* device instance $24 r0 *1 2.04,0.957 nfet_05v0
+M$24 \$3 \$2 VSS SUB nfet_05v0 L=0.6U W=0.405U AS=0.1053P AD=0.1782P PS=0.925U
++ PD=1.69U
+.ENDS gf180mcu_fd_sc_mcu7t5v0__dffq_1
+
+* cell gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+* pin VSS
+* pin I
+* pin Z
+* pin VDD
+* pin 
+* pin SUB
+.SUBCKT gf180mcu_fd_sc_mcu7t5v0__clkbuf_4 VSS I Z VDD \$6 SUB
+* device instance $1 r0 *1 0.87,3.17 pfet_05v0
+M$1 \$3 I VDD \$6 pfet_05v0 L=0.5U W=1.64U AS=0.7888P AD=0.5084P PS=4.54U
++ PD=2.88U
+* device instance $3 r0 *1 3.29,2.97 pfet_05v0
+M$3 Z \$3 VDD \$6 pfet_05v0 L=0.5U W=4.88U AS=1.5626P AD=1.6714P PS=7.54U
++ PD=8.84U
+* device instance $7 r0 *1 0.92,0.857 nfet_05v0
+M$7 \$3 I VSS SUB nfet_05v0 L=0.6U W=0.605U AS=0.2662P AD=0.2662P PS=2.09U
++ PD=2.09U
+* device instance $8 r0 *1 3.34,0.917 nfet_05v0
+M$8 Z \$3 VSS SUB nfet_05v0 L=0.6U W=1.82U AS=0.5551P AD=0.5551P PS=4.715U
++ PD=4.715U
+.ENDS gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+
+* cell gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+* pin VSS
+* pin VDD
+* pin I
+* pin ZN
+* pin 
+* pin SUB
+.SUBCKT gf180mcu_fd_sc_mcu7t5v0__clkinv_4 VSS VDD I ZN \$5 SUB
+* device instance $1 r0 *1 0.87,2.97 pfet_05v0
+M$1 ZN I VDD \$5 pfet_05v0 L=0.5U W=4.88U AS=1.7324P AD=1.7324P PS=8.94U
++ PD=8.94U
+* device instance $5 r0 *1 0.92,0.92 nfet_05v0
+M$5 ZN I VSS SUB nfet_05v0 L=0.6U W=1.92U AS=0.5856P AD=0.5856P PS=4.84U
++ PD=4.84U
+.ENDS gf180mcu_fd_sc_mcu7t5v0__clkinv_4
+
+* cell TG_2nd
+* pin VA
+* pin VB
+* pin VSS
+* pin CP
+* pin CN
+* pin 
+.SUBCKT TG_2nd VA VB VSS CP CN \$I17
+* device instance $1 r0 *1 0,7.75 pfet_03v3
+M$1 VB CN VA \$I17 pfet_03v3 L=0.28U W=6U AS=3.9P AD=3.9P PS=13.3U PD=13.3U
+* device instance $2 r0 *1 0,0.75 nfet_03v3
+M$2 VB CP VA VSS nfet_03v3 L=0.28U W=2U AS=1.22P AD=1.22P PS=5.22U PD=5.22U
+.ENDS TG_2nd
+
+* cell STRONGARM_LATCH
+* pin VDD
+* pin CMP
+* pin VINN
+* pin VINP
+* pin VON
+* pin VOP
+* pin VSS
+.SUBCKT STRONGARM_LATCH VDD CMP VINN VINP VON VOP VSS
+* device instance $1 r0 *1 4.67,17.005 pfet_03v3
+M$1 VDD CMP VOP VDD pfet_03v3 L=0.28U W=2U AS=1.3P AD=0.84P PS=5.3U PD=2.84U
+* device instance $2 r0 *1 5.79,17.005 pfet_03v3
+M$2 \$12 CMP VDD VDD pfet_03v3 L=0.28U W=2U AS=0.84P AD=1.3P PS=2.84U PD=5.3U
+* device instance $3 r0 *1 -1.57,17.005 pfet_03v3
+M$3 VON VOP VDD VDD pfet_03v3 L=0.28U W=4U AS=1.82P AD=1.36P PS=7.82U PD=5.36U
+* device instance $5 r0 *1 0.35,17.005 pfet_03v3
+M$5 VOP VON VDD VDD pfet_03v3 L=0.28U W=4U AS=1.36P AD=1.82P PS=5.36U PD=7.82U
+* device instance $7 r0 *1 -6.21,17.005 pfet_03v3
+M$7 VDD CMP \$10 VDD pfet_03v3 L=0.28U W=2U AS=1.3P AD=0.84P PS=5.3U PD=2.84U
+* device instance $8 r0 *1 -5.09,17.005 pfet_03v3
+M$8 VON CMP VDD VDD pfet_03v3 L=0.28U W=2U AS=0.84P AD=1.3P PS=2.84U PD=5.3U
+* device instance $9 r0 *1 1.4,6.365 nfet_03v3
+M$9 \$12 VINN \$5 VSS nfet_03v3 L=0.5U W=2U AS=1.22P AD=1.22P PS=5.22U PD=5.22U
+* device instance $10 r0 *1 -1.82,11.445 nfet_03v3
+M$10 VON VOP \$10 VSS nfet_03v3 L=0.5U W=2U AS=1.22P AD=1.22P PS=5.22U PD=5.22U
+* device instance $11 r0 *1 1.4,11.445 nfet_03v3
+M$11 \$12 VON VOP VSS nfet_03v3 L=0.5U W=2U AS=1.22P AD=1.22P PS=5.22U PD=5.22U
+* device instance $12 r0 *1 -1.41,1.285 nfet_03v3
+M$12 \$5 CMP VSS VSS nfet_03v3 L=0.28U W=8U AS=2.78P AD=2.78P PS=12.78U
++ PD=12.78U
+* device instance $16 r0 *1 -1.82,6.365 nfet_03v3
+M$16 \$5 VINP \$10 VSS nfet_03v3 L=0.5U W=2U AS=1.22P AD=1.22P PS=5.22U PD=5.22U
+.ENDS STRONGARM_LATCH

@@ -1,0 +1,28 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 14/12/2026 00:34
+
+* cell LAYOUT_RESI_BIAS
+* pin VBN2
+* pin VBP1
+* pin VBP2_VBN1
+* pin VBP3
+* pin VCM
+* pin VDD
+* pin VREFN
+* pin VREFP
+* pin VSS
+.SUBCKT LAYOUT_RESI_BIAS VBN2 VBP1 VBP2_VBN1 VBP3 VCM VDD VREFN VREFP VSS
+* device instance $1 r0 *1 15.985,-35.19 ppolyf_u
+R$1 VBN2 VSS VSS 11200 ppolyf_u L=64U W=2U
+* device instance $3 r0 *1 28.555,-54.19 ppolyf_u
+R$3 VCM VREFP VSS 9999.5 ppolyf_u L=57.14U W=2U
+* device instance $4 r0 *1 28.555,-57.19 ppolyf_u
+R$4 VCM VREFN VSS 9999.5 ppolyf_u L=57.14U W=2U
+* device instance $5 r0 *1 3.7,-26.19 ppolyf_u
+R$5 VBP3 VBN2 VSS 2600.5 ppolyf_u L=14.86U W=2U
+* device instance $7 r0 *1 7.412,-17.19 ppolyf_u
+R$7 VBP2_VBN1 VBP3 VSS 5199.25 ppolyf_u L=29.71U W=2U
+* device instance $9 r0 *1 4.985,-8.19 ppolyf_u
+R$9 VBP1 VBP2_VBN1 VSS 3500 ppolyf_u L=20U W=2U
+* device instance $11 r0 *1 14.985,0.81 ppolyf_u
+R$11 VDD VBP1 VSS 10500 ppolyf_u L=60U W=2U
+.ENDS LAYOUT_RESI_BIAS

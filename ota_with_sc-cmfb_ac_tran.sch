@@ -47,7 +47,7 @@ C {lab_pin.sym} 930 470 1 0 {name=p7 sig_type=std_logic lab=vbp1
 C {lab_pin.sym} 1240 470 1 0 {name=p8 sig_type=std_logic lab=vbiasn2
 }
 C {lab_pin.sym} 1050 470 1 0 {name=p9 sig_type=std_logic lab=vbn1}
-C {vsource.sym} 1110 500 0 0 {name=V7 value=1.915 savecurrent=false}
+C {vsource.sym} 1110 500 0 0 {name=V7 value=1.9 savecurrent=false}
 C {gnd.sym} 1110 530 0 0 {name=l11 lab=0}
 C {vsource.sym} 1170 500 0 0 {name=V8 value=1.38 savecurrent=false}
 C {gnd.sym} 1170 530 0 0 {name=l12 lab=0}

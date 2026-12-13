@@ -160,21 +160,6 @@ N 2800 2710 2800 2740 {lab=0}
 N 2800 2730 2880 2730 {lab=0}
 N 2880 2720 2880 2730 {lab=0}
 N 2880 2710 2880 2720 {lab=0}
-N 490 540 490 590 {lab=0}
-N 770 480 790 480 {lab=Vop}
-N 400 140 430 140 {lab=#net5}
-N 370 480 430 480 {lab=#net5}
-N 730 140 830 140 {lab=Von}
-N 830 140 830 420 {lab=Von}
-N 770 420 830 420 {lab=Von}
-N 730 180 860 180 {lab=Vop}
-N 860 180 860 480 {lab=Vop}
-N 790 480 860 480 {lab=Vop}
-N 370 140 370 480 {lab=#net5}
-N 370 140 400 140 {lab=#net5}
-N 410 420 430 420 {lab=#net6}
-N 410 180 410 420 {lab=#net6}
-N 410 180 430 180 {lab=#net6}
 C {code_shown.sym} 1250 1470 0 0 {name=MODELS
 only_toplevel=true
 format="tcleval( @value )"
@@ -234,7 +219,7 @@ C {devices/code_shown.sym} 1245 1680 0 0 {name=s1 only_toplevel=false value="""
 #.save v(vop) v(von) v(von2) v(vop2) v(dfb)
 .control
 save all
-tran 50p 10u 0 50p
+tran 50p 5u 0 50p
 let vod1 = v(vop) - v(von)
 let vcm1 = (v(vop)+v(von))/2
 
@@ -250,7 +235,7 @@ plot v(dfb)
 #plot dacd
 #plot vcm1 vcm2
 
-meas tran dfb_avg AVG v(dfb) FROM=5u TO=100u
+meas tran dfb_avg AVG v(dfb) FROM=5u TO=10u
 let density = dfb_avg / 3.3
 let density_percent = density * 100
 
@@ -264,10 +249,6 @@ C {lab_pin.sym} 2950 1480 0 1 {name=p19 sig_type=std_logic lab=PH1N
 C {lab_pin.sym} 2950 1160 0 1 {name=p52 sig_type=std_logic lab=PH2N
 
 }
-C {tg.sym} 1310 170 0 0 {name=x27}
-C {tg.sym} 1580 170 0 0 {name=x28}
-C {tg.sym} 1310 390 0 0 {name=x29}
-C {tg.sym} 1580 390 0 0 {name=x30}
 C {vsource.sym} 1460 1330 0 0 {name=V9 value=2.15 savecurrent=false}
 C {vsource.sym} 1540 1330 0 0 {name=V11 value=1.15 savecurrent=false}
 C {gnd.sym} 1460 1360 0 0 {name=l32 lab=0}
@@ -441,56 +422,52 @@ C {lab_pin.sym} 2940 2360 0 1 {name=p178 sig_type=std_logic lab=PH1N_CMFB
 }
 C {lab_pin.sym} 2940 2640 0 1 {name=p182 sig_type=std_logic lab=PH2N_CMFB
 }
-C {lab_pin.sym} 430 90 0 0 {name=p45 sig_type=std_logic lab=VP
-}
-C {lab_pin.sym} 430 110 0 0 {name=p55 sig_type=std_logic lab=VN
-
-}
-C {lab_pin.sym} 860 180 2 0 {name=p56 sig_type=std_logic lab=Vop
-}
-C {lab_pin.sym} 830 140 0 1 {name=p59 sig_type=std_logic lab=Von}
-C {lab_pin.sym} 570 290 3 0 {name=p60 sig_type=std_logic lab=PH2P
-
-}
-C {lab_pin.sym} 690 290 3 0 {name=p61 sig_type=std_logic lab=vcm}
-C {lab_pin.sym} 470 540 3 0 {name=p62 sig_type=std_logic lab=VDD
-}
-C {lab_pin.sym} 550 540 3 0 {name=p63 sig_type=std_logic lab=vbp1
-}
-C {lab_pin.sym} 630 540 3 0 {name=p64 sig_type=std_logic lab=vbn2
-}
-C {lab_pin.sym} 610 540 3 0 {name=p74 sig_type=std_logic lab=vbn1}
-C {lab_pin.sym} 570 540 3 0 {name=p75 sig_type=std_logic lab=vbp2
-}
-C {lab_pin.sym} 590 540 3 0 {name=p76 sig_type=std_logic lab=vbp3
-}
-C {gnd.sym} 490 590 0 0 {name=l22 lab=0}
-C {lab_pin.sym} 530 540 3 0 {name=p77 sig_type=std_logic lab=vcm}
-C {lab_pin.sym} 590 290 3 0 {name=p78 sig_type=std_logic lab=PH2N
-
-}
-C {lab_pin.sym} 530 290 3 0 {name=p79 sig_type=std_logic lab=PH1P
-}
-C {gnd.sym} 500 290 0 0 {name=l33 lab=0}
-C {lab_pin.sym} 480 290 3 0 {name=p80 sig_type=std_logic lab=VDD
-}
-C {lab_pin.sym} 550 290 3 0 {name=p81 sig_type=std_logic lab=PH1N
-}
-C {lab_pin.sym} 670 540 3 0 {name=p84 sig_type=std_logic lab=PH1P_CMFB
-}
-C {lab_pin.sym} 710 540 3 0 {name=p85 sig_type=std_logic lab=PH2P_CMFB}
-C {lab_pin.sym} 690 540 3 0 {name=p86 sig_type=std_logic lab=PH1N_CMFB
-}
-C {lab_pin.sym} 730 540 3 0 {name=p87 sig_type=std_logic lab=PH2N_CMFB
-
-}
-C {lab_pin.sym} 610 290 3 0 {name=p88 sig_type=std_logic lab=RESETP
-}
-C {lab_pin.sym} 630 290 3 0 {name=p89 sig_type=std_logic lab=RESETN
-}
-C {sc_integ.sym} 580 160 0 0 {name=x11}
 C {lab_pin.sym} 1650 280 2 0 {name=p2 sig_type=std_logic lab=VDACN}
 C {gnd.sym} 2800 2740 0 0 {name=l1 lab=0}
-C {layout_ota_cmfb.sym} 600 450 0 0 {name=x2}
-C {lab_pin.sym} 650 290 3 0 {name=p4 sig_type=std_logic lab=VDACP}
-C {lab_pin.sym} 670 290 3 0 {name=p6 sig_type=std_logic lab=VDACN}
+C {layout_sc_integ_ota.sym} 630 330 0 0 {name=x1}
+C {gnd.sym} 440 450 0 0 {name=l3 lab=0}
+C {lab_pin.sym} 460 450 3 0 {name=p4 sig_type=std_logic lab=VDD
+}
+C {lab_pin.sym} 480 450 3 0 {name=p6 sig_type=std_logic lab=vcm}
+C {lab_pin.sym} 560 450 3 0 {name=p10 sig_type=std_logic lab=vbn1}
+C {lab_pin.sym} 500 450 3 0 {name=p11 sig_type=std_logic lab=vbp1
+}
+C {lab_pin.sym} 520 450 3 0 {name=p12 sig_type=std_logic lab=vbp2
+}
+C {lab_pin.sym} 540 450 3 0 {name=p13 sig_type=std_logic lab=vbp3
+}
+C {lab_pin.sym} 580 450 3 0 {name=p14 sig_type=std_logic lab=vbn2
+}
+C {lab_pin.sym} 600 450 3 0 {name=p17 sig_type=std_logic lab=PH1P
+}
+C {lab_pin.sym} 620 450 3 0 {name=p18 sig_type=std_logic lab=PH1N
+}
+C {lab_pin.sym} 660 450 3 0 {name=p20 sig_type=std_logic lab=PH2N
+}
+C {lab_pin.sym} 640 450 3 0 {name=p21 sig_type=std_logic lab=PH2P
+}
+C {lab_pin.sym} 700 450 3 0 {name=p22 sig_type=std_logic lab=RESETP}
+C {lab_pin.sym} 680 450 3 0 {name=p24 sig_type=std_logic lab=RESETN
+}
+C {lab_pin.sym} 740 450 3 0 {name=p25 sig_type=std_logic lab=VDACP}
+C {lab_pin.sym} 720 450 3 0 {name=p26 sig_type=std_logic lab=VDACN}
+C {lab_pin.sym} 760 450 3 0 {name=p27 sig_type=std_logic lab=PH1P_CMFB
+}
+C {lab_pin.sym} 780 450 3 0 {name=p28 sig_type=std_logic lab=PH1N_CMFB
+}
+C {lab_pin.sym} 820 450 3 0 {name=p29 sig_type=std_logic lab=PH2N_CMFB
+}
+C {lab_pin.sym} 800 450 3 0 {name=p30 sig_type=std_logic lab=PH2P_CMFB
+}
+C {lab_pin.sym} 390 290 0 0 {name=p32 sig_type=std_logic lab=VP
+}
+C {lab_pin.sym} 390 370 0 0 {name=p33 sig_type=std_logic lab=VN
+
+}
+C {lab_pin.sym} 870 370 0 1 {name=p34 sig_type=std_logic lab=Vop
+}
+C {lab_pin.sym} 870 290 0 1 {name=p35 sig_type=std_logic lab=Von}
+C {tg_2nd.sym} 1580 390 0 0 {name=x2}
+C {tg_2nd.sym} 1580 170 0 0 {name=x3}
+C {tg_2nd.sym} 1310 170 0 0 {name=x4}
+C {tg_2nd.sym} 1310 390 0 0 {name=x5}
